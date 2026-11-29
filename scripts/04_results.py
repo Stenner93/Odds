@@ -18,6 +18,7 @@ from config import (
     get_current_round
 )
 from bzzoiro import Bzzoiro
+from team_aliases import known_names
 
 CURRENT_ROUND   = get_current_round()
 SPORTSDB_BASE   = f'https://www.thesportsdb.com/api/v1/json/{SPORTSDB_API_KEY}'
@@ -52,8 +53,10 @@ except Exception:
     pass
 
 def _variants(name: str) -> list:
-    """Alle kendte navne for et hold: vores navn, ELO-navn og lært feed-alias."""
+    """Alle kendte navne for et hold: vores navn, ELO-navn, lært feed-alias og den
+    fælles aliasliste (team_aliases.py, inkl. forkortelser som "Athl." -> Athletic)."""
     out = [name, _to_english(name), _ODDS_ALIASES.get(name), _ODDS_ALIASES.get(_to_english(name))]
+    out += known_names(name) + known_names(_to_english(name))
     return list(dict.fromkeys(v for v in out if v))
 
 def _norm(s: str) -> str:

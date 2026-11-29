@@ -141,10 +141,10 @@
   },
   {
     "abbr": "AIS",
-    "type": "INT",
-    "land": "INT",
+    "type": "SVE",
+    "land": "SVE",
     "name": "AIK Stockholm",
-    "elo_name": "AIK Stockholm"
+    "elo_name": "AIK"
   },
   {
     "abbr": "AJA",
@@ -316,10 +316,10 @@
   },
   {
     "abbr": "ATB",
-    "type": "INT",
-    "land": "INT",
+    "type": "SPA",
+    "land": "SPA",
     "name": "Athl. Bilbao",
-    "elo_name": "Athl. Bilbao"
+    "elo_name": "Bilbao"
   },
   {
     "abbr": "ATC",
@@ -337,10 +337,10 @@
   },
   {
     "abbr": "ATL",
-    "type": "INT",
-    "land": "INT",
+    "type": "SPA",
+    "land": "SPA",
     "name": "Atl. Madrid",
-    "elo_name": "Atl. Madrid"
+    "elo_name": "Atletico"
   },
   {
     "abbr": "ATM",
@@ -1478,10 +1478,10 @@
   },
   {
     "abbr": "PO1",
-    "type": "INT",
-    "land": "INT",
+    "type": "CL",
+    "land": "POR",
     "name": "FC Porto",
-    "elo_name": "FC Porto"
+    "elo_name": "Porto"
   },
   {
     "abbr": "FCR",
@@ -1919,10 +1919,10 @@
   },
   {
     "abbr": "HAS",
-    "type": "INT",
-    "land": "INT",
+    "type": "TYS",
+    "land": "TYS",
     "name": "Hamburger SV",
-    "elo_name": "Hamburger SV"
+    "elo_name": "Hamburg"
   },
   {
     "abbr": "HAM",
@@ -2052,10 +2052,10 @@
   },
   {
     "abbr": "HJ1",
-    "type": "INT",
-    "land": "INT",
+    "type": "FIN",
+    "land": "FIN",
     "name": "HJK",
-    "elo_name": "HJK"
+    "elo_name": "HJK Helsinki"
   },
   {
     "abbr": "HJK",
@@ -2122,10 +2122,10 @@
   },
   {
     "abbr": "HOR",
-    "type": "INT",
-    "land": "INT",
+    "type": "DAN",
+    "land": "DAN",
     "name": "Horsens",
-    "elo_name": "Horsens"
+    "elo_name": "AC Horsens"
   },
   {
     "abbr": "HØR",
@@ -2570,10 +2570,10 @@
   },
   {
     "abbr": "LE1",
-    "type": "INT",
-    "land": "INT",
+    "type": "TYS",
+    "land": "TYS",
     "name": "Leipzig",
-    "elo_name": "Leipzig"
+    "elo_name": "RB Leipzig"
   },
   {
     "abbr": "LEN",
@@ -2850,10 +2850,10 @@
   },
   {
     "abbr": "MA2",
-    "type": "INT",
-    "land": "INT",
+    "type": "ENG",
+    "land": "ENG",
     "name": "Manchester Utd.",
-    "elo_name": "Manchester Utd."
+    "elo_name": "Man United"
   },
   {
     "abbr": "MAN",

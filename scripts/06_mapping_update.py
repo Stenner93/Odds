@@ -16,6 +16,7 @@ from unidecode import unidecode
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import CURRENT_SEASON, MATCHES_CSV, DATA_DIR, get_current_round
+from team_aliases import known_names
 
 HOLD_MAP_PATH = os.path.join(DATA_DIR, 'hold_mapping.json')
 CURRENT_ROUND = get_current_round()
@@ -126,6 +127,19 @@ for team in sorted(teams):
     n = _norm(team)
     if n in _idx:
         continue  # Allerede kendt
+
+    # Kendt hold under en anden stavemåde (fælles aliasliste, inkl. forkortelser som
+    # "Athl. Bilbao" -> Athletic Bilbao)? Så alias til den eksisterende post i stedet
+    # for at oprette et nyt "ukendt" hold med sig selv som elo_name.
+    _known = next((mapping[_idx[_norm(k)]] for k in known_names(team) if _norm(k) in _idx), None)
+    if _known is not None:
+        print(f'  🔗 ALIAS  "{team}" → "{_known["name"]}" (fælles aliasliste) — abbr: {_known["abbr"]}')
+        new_entries.append({'abbr': _known['abbr'], 'type': _known.get('type', 'INT'),
+                            'land': _known.get('land', 'INT'), 'name': team,
+                            'elo_name': _known.get('elo_name', team)})
+        _idx[n] = len(mapping) + len(new_entries) - 1
+        _all_norms.append(n)
+        continue
 
     # Fuzzy match mod alle kendte navne
     hit = process.extractOne(n, _all_norms, scorer=fuzz.token_sort_ratio)
