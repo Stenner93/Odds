@@ -18,6 +18,8 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Rækkevidde (ClubElo, N20)
+        run: python tools/reach_test.py
       - name: Test kilder
         run: python tools/source_test.py
         env:
