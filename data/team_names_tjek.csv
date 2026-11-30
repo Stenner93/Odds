@@ -1,6 +1,8 @@
 navn,sidst_set,kilde,forslag,score,alternativer
+AJX,S5R9,bzzoiro,Ajax,86,
 AJX,S5R9,clubelo,Ajax,86,
 AJX,S5R9,n20,Ajax,86,
+AJX,S5R9,oddsapi,Ajax,86,
 AJX,S5R9,opta,Ajax,86,
 HAN,S5R8,opta,Hain,86,Shan (86)
 HES,S5R8,opta,Thes,86,
@@ -11,67 +13,93 @@ BRS,S5R7,opta,Bars,86,
 ISR,S5R7,opta,ÍR,80,
 KRO,S5R7,opta,KR,80,
 LIT,S5R7,opta,Lito,86,
+B36,S5R6,bzzoiro,HB Tórshavn,83,
 B36,S5R6,clubelo,HB Torshavn,83,
 CAL,S5R6,opta,Cali,86,
+RÖD,S5R6,bzzoiro,CD Roda,86,
 RÖD,S5R6,clubelo,Roda,86,
 RÖD,S5R6,opta,Roda,86,
 ATA,S5R51,opta,Alta,86,Arta (86) | Pata (86)
 ATM,S5R51,opta,Atom,86,
 BIR,S5R51,opta,Biar,86,ÍR (80)
 LEE,S5R51,opta,Leek,86,
+RMA,S5R51,bzzoiro,AS Roma,86,
 RMA,S5R51,clubelo,Roma,86,
 RMA,S5R51,n20,Roma,86,
+RMA,S5R51,oddsapi,AS Roma,86,
 RMA,S5R51,opta,Roma,86,
+ROM,S5R51,bzzoiro,AS Roma,86,
 ROM,S5R51,clubelo,Roma,86,
 ROM,S5R51,n20,Roma,86,
+ROM,S5R51,oddsapi,AS Roma,86,
 ROM,S5R51,opta,Roma,86,
 BAY,S5R50,opta,Bray,86,Ba (80)
+FCP,S5R50,bzzoiro,Peterborough Sports FC,86,Peterborough United (86)
+FCP,S5R50,oddsapi,Peterborough Northern Star FC,86,Peterborough Sports FC (86) | Peterborough United (86)
 GIR,S5R50,opta,ÍR,80,
 GLA,S5R50,opta,Gala,86,Gela (86)
 MAU,S5R50,opta,Maud,86,
 OM,S5R50,opta,COM,80,Kom (80) | O&M (80)
 TOR,S5R50,opta,Teor,86,Thór (86) | Tord (86)
 GRI,S5R5,opta,Gori,86,Grei (86)
+HIK,S5R5,bzzoiro,HIFK,86,
+HIK,S5R5,oddsapi,HIFK,86,
 KAZ,S5R5,clubelo,AZ,80,
 KAZ,S5R5,opta,AZ,80,KA (80)
+MAN,S5R5,bzzoiro,Oman,86,
 MAN,S5R5,n20,Oman,86,
 NIR,S5R5,opta,ÍR,80,
 ARS,S5R49,clubelo,Aris,86,
 ARS,S5R49,opta,Ards,86,Aris (86) | Arys (86)
 FRA,S5R49,opta,ASD San Francesco Loano,86,Club Colonial de Fort-de-France (86) | GS Terralba Francesco Bellu (86)
+OSA,S5R49,bzzoiro,AS Port,86,
 TOT,S5R49,opta,ToTe,86,
 GET,S5R48,clubelo,Gent,86,
 GET,S5R48,n20,Gent,86,
+GET,S5R48,oddsapi,Gent,86,
 GET,S5R48,opta,Gent,86,
+LEN,S5R48,bzzoiro,RC Lens,86,
 LEN,S5R48,clubelo,Lens,86,León (86)
 LEN,S5R48,n20,Lens,86,Leon (86)
+LEN,S5R48,oddsapi,RC Lens,86,
 LEN,S5R48,opta,Lens,86,León (86)
+BAR,S5R47,bzzoiro,Bari,86,
 BAR,S5R47,clubelo,Bari,86,
 BAR,S5R47,n20,Bari,86,
+BAR,S5R47,oddsapi,Bari,86,
 BAR,S5R47,opta,Bari,86,Bars (86) | Biar (86)
+BHA,S5R47,bzzoiro,Abha,86,
 BHA,S5R47,clubelo,Abha,86,
 BHA,S5R47,n20,Abha,86,
 BHA,S5R47,opta,Abha,86,Ba (80)
 SKB,S5R47,opta,KB,80,
 ACM,S5R46,clubelo,KACM,86,
+CMO,S5R46,bzzoiro,Como,86,
 CMO,S5R46,clubelo,Como,86,
 CMO,S5R46,n20,Como,86,
+CMO,S5R46,oddsapi,Como,86,
 CMO,S5R46,opta,Como,86,
 LYO,S5R46,clubelo,Lyon,86,
 LYO,S5R46,n20,Lyon,86,
+LYO,S5R46,oddsapi,Lyon,86,
 LYO,S5R46,opta,Lyon,86,
 SAS,S5R46,opta,ASAS,86,
 LAZ,S5R45,clubelo,AZ,80,
 LAZ,S5R45,opta,AZ,80,
+LEI,S5R45,bzzoiro,FC LeKi,86,
 LEI,S5R45,opta,Leki,86,
 WBA,S5R45,opta,Ba,80,
 ESP,S5R44,opta,AC Port of Spain,86,Athletic Club Port of Spain (86) | EsPa (86)
 GEN,S5R44,clubelo,Genk,86,Gent (86)
 GEN,S5R44,n20,Genk,86,Gent (86)
+GEN,S5R44,oddsapi,Gent,86,
 GEN,S5R44,opta,Genk,86,Gent (86)
+MAI,S5R44,bzzoiro,Mali,86,
 MAI,S5R44,n20,Mali,86,
+AJA,S5R43,bzzoiro,Ajax,86,FC Ajka (86)
 AJA,S5R43,clubelo,Ajax,86,Raja (86)
 AJA,S5R43,n20,Ajax,86,
+AJA,S5R43,oddsapi,Ajax,86,
 AJA,S5R43,opta,Ajax,86,Ajka (86) | Raja (86)
 CAR,S5R43,opta,CARA,86,
 GRA,S5R43,clubelo,Grau,86,
@@ -85,15 +113,20 @@ GNK,S5R42,clubelo,Genk,86,
 GNK,S5R42,n20,Genk,86,
 GNK,S5R42,opta,Genk,86,
 WER,S5R42,opta,WE,80,
+AVI,S5R41,bzzoiro,Avaí,86,
 AVI,S5R41,clubelo,Avaí,86,
 AVI,S5R41,opta,Avaí,86,
+GAL,S5R41,bzzoiro,GOAL FC,86,
 GAL,S5R41,opta,GOAL,86,Gala (86) | Galo (86)
+KAA,S5R40,bzzoiro,KäPa,86,
 KAA,S5R40,opta,Kaya,86,KäPa (86) | KA (80)
 IPS,S5R4,opta,PiPS,86,RiPS (86) | TiPS (86)
 STA,S5R4,opta,Star,86,
 BOS,S5R39,opta,Boys,86,Os (80)
 CRC,S5R39,opta,CRAC,86,Čirč (86)
 CUR,S5R39,opta,Chur,86,
+HIF,S5R39,bzzoiro,HIFK,86,
+HIF,S5R39,oddsapi,HIFK,86,
 HIF,S5R39,opta,HIFK,86,
 HOB,S5R39,n20,OB,80,
 HOB,S5R39,opta,HB,80,OB (80)
@@ -102,6 +135,7 @@ IRK,S5R39,opta,ÍR,80,
 SKO,S5R39,opta,ASKO,86,
 ØST,S5R39,opta,Post,86,Os (80)
 GRÆ,S5R38,opta,GAE,86,
+IRL,S5R38,bzzoiro,Zirl,86,
 IRL,S5R38,opta,ÍR,80,
 ITA,S5R38,opta,Oita,86,Vita (86) | Italiana (80)
 KOS,S5R38,opta,Os,80,
@@ -115,39 +149,57 @@ YOR,S5R37,opta,Győr,86,York (86)
 ZAM,S5R37,opta,Azam,86,
 BES,S5R36,opta,Bees,86,Besa (86)
 PRM,S5R36,opta,PDRM,86,
+OB,S5R35,oddsapi,OB Odense BK,86,
+ABN,S5R34,bzzoiro,AB,80,
 ABN,S5R34,n20,AB,80,
 ABN,S5R34,opta,AB,80,
 ARM,S5R34,opta,Army,86,
 BEL,S5R34,opta,Bełk,86,Elgin (83)
 KSA,S5R33,opta,Abia,86,Arabi (86) | Ksar (86)
 MOR,S5R33,opta,Mora,86,
+NIC,S5R33,bzzoiro,Nice,86,
 NIC,S5R33,clubelo,Nice,86,
 NIC,S5R33,n20,Nice,86,
+NIC,S5R33,oddsapi,Nice,86,
 NIC,S5R33,opta,Nice,86,
+VER,S5R30,bzzoiro,SC Verl,86,
 VER,S5R30,clubelo,Verl,86,
 VER,S5R30,n20,SC Verl,86,
+VER,S5R30,oddsapi,SC Verl,86,
 VER,S5R30,opta,Tver,86,Vera (86) | Verl (86)
+EMP,S5R3,bzzoiro,MP,80,
 EMP,S5R3,opta,Temp,86,MP (80)
 ENG,S5R29,opta,New England,86,New England II (86) | New England Revolution (86)
 POR,S5R29,clubelo,Port FC,86,
 POR,S5R29,opta,Poortugaal,89,Port (86) | Atlético Clube de Portugal (86)
 SPA,S5R29,clubelo,Spal,86,
+SPA,S5R29,oddsapi,SPAL,86,
 SPA,S5R29,opta,EsPa,86,SaPa (86)
 BRC,S5R28,opta,BSRC,86,
+BUR,S5R28,bzzoiro,Bury FC,86,
+BUR,S5R28,oddsapi,Bury,86,
 BUR,S5R28,opta,Buer,86,Burg (86) | Buri (86)
 KIF,S5R28,opta,KF,80,KÍ (80)
 LGA,S5R28,opta,Alga,86,
+PIS,S5R28,bzzoiro,Pisa,86,
 PIS,S5R28,clubelo,Pisa,86,
 PIS,S5R28,n20,Pisa,86,
+PIS,S5R28,oddsapi,Pisa,86,
 PIS,S5R28,opta,PSIS,86,PiPS (86) | Pisa (86)
 SKI,S5R28,opta,KÍ,80,
 BAS,S5R27,opta,BASK,86,Bars (86) | Ba (80)
+RAN,S5R27,bzzoiro,Iran,86,
 RAN,S5R27,n20,Iran,86,
+RAN,S5R27,oddsapi,Iran,86,
 RAN,S5R27,opta,RANS,86,Rana (86) | Roan (86)
 TWE,S5R27,opta,WE,80,
+HAM,S5R26,bzzoiro,SC Cham,86,
 HAM,S5R26,opta,Cham,86,
 KAI,S5R26,opta,Kári,86,KA (80) | KÍ (80)
+ROS,S5R26,bzzoiro,RoPS,86,
 ROS,S5R26,opta,RoPS,86,Os (80)
+WRE,S5R26,bzzoiro,Ware FC,86,
+WRE,S5R26,oddsapi,Ware FC,86,
 WRE,S5R26,opta,Ware,86,WE (80)
 ELV,S5R25,opta,Elva,86,
 AND,S5R24,opta,CAND,86,
@@ -158,13 +210,16 @@ VÄR,S5R23,opta,Vard,86,
 AKR,S5R22,opta,Åkra,86,KR (80)
 KIL,S5R22,opta,Kilb,86,KÍ (80)
 KLA,S5R22,opta,Kula,86,KA (80)
+LEC,S5R22,bzzoiro,Leça FC,86,
 LEC,S5R22,clubelo,Lech,86,
 LEC,S5R22,opta,Lech,86,Leça (86)
+LIN,S5R22,bzzoiro,FC Zlín,86,
 LIN,S5R22,clubelo,Zlín,86,
 LIN,S5R22,n20,FC Zlín,86,
 LIN,S5R22,opta,Linx,86,VfB Linz (86) | Zlín (86)
 SHB,S5R22,opta,HB,80,
 VIK,S5R22,opta,Kvik,86,VIFK (86)
+BRO,S5R21,bzzoiro,CD Ebro,86,
 BRO,S5R21,clubelo,Ebro,86,
 BRO,S5R21,opta,Broń,86,Ebro (86)
 MEX,S5R21,clubelo,New Mexico Utd,86,
@@ -172,20 +227,26 @@ AFT,S5R20,opta,Naft,86,
 BRE,S5R20,opta,Brea,86,
 FLA,S5R20,opta,Fola,86,
 IMI,S5R20,opta,ÍF II,80,
+JAR,S5R20,oddsapi,Jaro,86,
 JAR,S5R20,opta,Jaro,86,
+ABE,S5R2,bzzoiro,AB,80,
 ABE,S5R2,n20,AB,80,
 ABE,S5R2,opta,AB,80,
 APO,S5R2,opta,Capo,86,
 HER,S5R2,opta,Herd,86,Herk (86)
+OMO,S5R2,bzzoiro,Como,86,
 OMO,S5R2,clubelo,Como,86,
 OMO,S5R2,n20,Como,86,
+OMO,S5R2,oddsapi,Como,86,
 OMO,S5R2,opta,Como,86,
 AUC,S5R19,opta,ARUC,86,
 BOC,S5R19,opta,Boca,86,
 MAM,S5R19,opta,MPAM,86,Mama (86)
 MIR,S5R19,opta,Mira,86,Ýmir (86) | ÍR (80)
 SAL,S5R19,clubelo,Spal,86,
+SAL,S5R19,oddsapi,SPAL,86,
 SAL,S5R19,opta,SAFL,86,
+SMP,S5R19,bzzoiro,MP,80,
 SMP,S5R19,opta,MP,80,
 FRM,S5R18,opta,Fram,86,Frem (86)
 ISH,S5R18,opta,ÍH,80,
@@ -202,11 +263,15 @@ HOR,S5R15,opta,Horn,86,Khor (86) | Thór (86)
 IKB,S5R15,opta,KB,80,
 LYN,S5R15,clubelo,Lyon,86,
 LYN,S5R15,n20,Lyon,86,
+LYN,S5R15,oddsapi,Lyon,86,
 ÖST,S5R15,opta,Post,86,Os (80)
+CHA,S5R14,bzzoiro,SC Cham,86,
 CHA,S5R14,opta,Cham,86,
 COV,S5R14,opta,CEOV,86,
 MIL,S5R14,opta,Milo,86,Mils (86)
+PAO,S5R14,bzzoiro,PAOK,86,
 PAO,S5R14,clubelo,PAOK,86,
+PAO,S5R14,oddsapi,PAOK,86,
 PAO,S5R14,opta,PAOK,86,Paro (86)
 AST,S5R13,opta,Asti,86,
 B93,S5R13,n20,B 93,86,
@@ -214,171 +279,335 @@ B93,S5R13,opta,B 93,86,
 BEN,S5R13,opta,Bern,86,
 KOL,S5R13,clubelo,Köln,86,
 KOL,S5R13,opta,Köln,86,
+MAL,S5R13,bzzoiro,Mali,86,
 MAL,S5R13,n20,Mali,86,
+BRI,S5R12,bzzoiro,Bari,86,
 BRI,S5R12,clubelo,Bari,86,
 BRI,S5R12,n20,Bari,86,
+BRI,S5R12,oddsapi,Bari,86,
 BRI,S5R12,opta,Bari,86,Buri (86) | Ibri (86)
 SLA,S5R12,opta,SLNA,86,
 BRN,S5R11,opta,Bern,86,Broń (86)
 FRE,S5R11,opta,Frem,86,
 MAR,S5R11,opta,ROCC,86,Marko (83)
 VIB,S5R11,opta,Viby,86,
+BRØ,S5R10,bzzoiro,CD Ebro,86,
 BRØ,S5R10,clubelo,Ebro,86,
 BRØ,S5R10,opta,Broń,86,Ebro (86)
 SCH,S5R10,opta,Esch,86,
-Cartagena,S4R33,opta,Cartagena [5wxu1zqzg59vcv980gd8f946c] (77),flere,Real Cartagena [4yq383o1l1krlf0pp3hgm5imz] (75)
+Liverpool,S4R40,oddsapi,Liverpool,flere,AFC Liverpool
+Bosnien,S4R39,oddsapi,Bosnia & Herzegovina,90,
+Hillerød,S4R39,bzzoiro,Hillerød Fodbold,86,
+Irland,S4R39,oddsapi,Northern Ireland,86,Republic of Ireland (86) | Iceland (86)
+Braga,S4R34,oddsapi,Braga,flere,SC Braga
+Moss,S4R31,bzzoiro,Mossley AFC,86,
+Moss,S4R31,oddsapi,Mossley AFC,86,
+Notts County,S4R31,oddsapi,Notts County FC,flere,Notts County
+Bournemouth,S4R30,oddsapi,Bournemouth,flere,Bournemouth FC
+Rijeka,S4R27,oddsapi,HNK Rijeka,86,
+Kaiserslautern,S4R25,oddsapi,1. FC Kaiserslautern,93,
+Start,S4R24,oddsapi,IK Start,86,
+Klaksvik,S4R23,oddsapi,Klaksvíkar Ítróttarfelag,86,
+Györ,S4R21,oddsapi,ETO FC Győr,94,
 Vikingur,S4R21,clubelo,Vikingur,flere,Víkingur
 Vikingur,S4R21,n20,Viking,86,Víkingur Reykjavík (86)
-Vikingur Reykjavik,S4R21,clubelo,Viking,86,Vikingur (86)
+Vikingur,S4R21,oddsapi,Viking FK,86,Víkingur Gøta (86) | Víkingur Reykjavík (86)
+Mjällby,S4R20,oddsapi,Mjällby AIF,86,
+Sutjeska,S4R19,oddsapi,FK Sutjeska Nikšić,86,
 Levadia Tallinn,S4R17,n20,Levadiakos,86,
 Varbergs BOIS,S4R17,n20,Hartberg,80,
+Frem,S4R14,bzzoiro,Aarhus Fremad,86,
 Frem,S4R14,n20,Aarhus Fremad,86,Fremantle City FC (86)
+Utsikten,S4R14,bzzoiro,Utsiktens BK,94,
+Utsikten,S4R14,oddsapi,Utsiktens BK,94,
+Eibar,S4R13,oddsapi,SD Eibar,86,
+Genk,S4R13,oddsapi,KRC Genk,86,
+Laholm,S4R13,bzzoiro,Laholms FK,92,
+Lokomotive Leipzig,S4R13,bzzoiro,1. FC Lokomotive Leipzig,95,
+Molde,S4R13,oddsapi,Molde,flere,Molde FK
+Catanzaro,S4R12,oddsapi,US Catanzaro 1929,86,
+Örgryte,S4R11,oddsapi,Örgryte IS,86,
+Magdeburg,S3R8,bzzoiro,1. FC Magdeburg,90,
+Magdeburg,S3R8,oddsapi,1. FC Magdeburg,90,
 Fortuna Köln,S3R6,clubelo,Köln,86,
 Birmingham,S3R51,n20,Birmingham City,86,
+Sociedad,S3R51,bzzoiro,Real Sociedad,86,Real Sociedad B (86)
 Sociedad,S3R51,clubelo,Real Sociedad,86,Real Sociedad B (86)
 Sociedad,S3R51,n20,Real Sociedad,86,Real Sociedad B (86)
+Sociedad,S3R51,oddsapi,Real Sociedad,86,Real Sociedad B (86)
 Sociedad,S3R51,opta,CD Berio Futbol Taldea (Real Sociedad III),86,Club Sociedad Italia Mutual Deportiva y Biblioteca Los Andes de Alcorta (86) | Real Sociedad (86)
+Porto,S3R50,oddsapi,Porto,flere,FC Porto
 West Bromwich,S3R45,n20,West Bromwich Albion,86,
+Mainz,S3R44,oddsapi,FSV Mainz 05,92,
 Cardiff,S3R43,n20,Cardiff City,86,
 Grasshoppers,S3R43,n20,Grasshopper,96,
 Jagiellonia,S3R43,n20,Jagiellonia Białystok,86,
+Young Boys,S3R43,bzzoiro,BSC Young Boys,86,Young Boys Frauen (86)
 Luton,S3R38,n20,Luton Town,86,
 Rotherham,S3R38,n20,Rotherham United,86,
+Rumænien,S3R38,oddsapi,FC Romania,flere,Romania
 Ourense,S3R37,clubelo,Ourense,flere,UD Ourense
 Ourense,S3R37,n20,Orense,92,
 Ourense,S3R37,opta,Ourense CF [g0ourty0v6altr0fisyryhyi] (71),flere,UD Ourense [emm8k0hwe9mrauurghgs28m54] (70)
 York,S3R37,clubelo,New York RB,86,York City (86)
 York,S3R37,n20,New York City FC,86,Red Bull New York (86) | York City (86)
+York,S3R37,oddsapi,York City,flere,York City FC
 Zamora,S3R37,opta,Zamora [2x73rccjb6uyd5soojyyw9bwl] (75),flere,Zamora [dkz4sz6qr44u0f2meaoo6t31a] (72) | Deportivo Zamora [80zuyoqg42rejdnh0vtbc9ams] (35)
+Bolton,S3R34,bzzoiro,Bolton Wanderers,86,
 Bolton,S3R34,n20,Bolton Wanderers,86,
+Bolton,S3R34,oddsapi,Bolton Wanderers,86,
 Huddersfield,S3R34,n20,Huddersfield Town,86,
 Scunthorpe,S3R33,n20,Scunthorpe United,86,
 Brackley Town,S3R28,n20,Crawley Town,80,
 Carlisle United,S3R28,clubelo,Carlisle,86,
 Leganes,S3R28,n20,Leganés,flere,Leganes
+Rangers,S3R27,oddsapi,Rangers FC,flere,Rangers
+Twente,S3R27,oddsapi,FC Twente Enschede,86,
+Malmö FF,S3R26,bzzoiro,Malmo FF,flere,Malmö FF
 Malmö FF,S3R26,clubelo,Malmö,91,
+Elversberg,S3R25,bzzoiro,SV 07 Elversberg,87,
+Nürnberg,S3R25,bzzoiro,1. FC Nürnberg,89,1. FC Nürnberg II (86)
 Nürnberg,S3R25,n20,1. FC Nürnberg,89,
+Nürnberg,S3R25,oddsapi,1. FC Nürnberg,89,
+Häcken,S3R24,oddsapi,BK Häcken,flere,BK Hacken
+Norrköping,S3R23,bzzoiro,IFK Norrköping,86,
+Norrköping,S3R23,oddsapi,IFK Norrkoping,86,
+RB Salzburg,S3R23,bzzoiro,Austria Salzburg,86,Red Bull Salzburg (86)
 Union St Gilloise,S3R23,opta,Union Saint-Gilloise,92,Unión (86) | Union Saint-Gilloise II (85)
 Vejle,S3R23,n20,Vejle Boldklub,86,
+Vejle,S3R23,oddsapi,Vejle Boldklub,86,
+Värnamo,S3R23,bzzoiro,IFK Värnamo,86,
+Värnamo,S3R23,oddsapi,IFK Värnamo,86,
 Akranes,S3R22,n20,ÍA Akranes,86,
 Akranes,S3R22,opta,Kári Akranes,86,Åkra (86) | ÍA Akranes (86)
 Göteborg,S3R22,n20,IFK Göteborg,86,
 Göteborg,S3R22,opta,IFK Göteborg,86,
 Legia,S3R22,n20,Legia Warszawa,86,
+Olimpija Ljubljana,S3R22,bzzoiro,NK Olimpija Ljubljana,92,
 Olimpija Ljubljana,S3R22,clubelo,Olimpija Ljublja,94,
+Olimpija Ljubljana,S3R22,oddsapi,NK Olimpija Ljubljana,92,
 Olimpija Ljubljana,S3R22,opta,NK Olimpija Ljubljana,92,Olimpija (86) | Ilirija Ljubljana (86)
+Shelbourne,S3R22,oddsapi,Shelbourne Dublin,86,
+Larnaca,S3R21,bzzoiro,AEK Larnaca,86,
+Larnaca,S3R21,oddsapi,AEK Larnaca,86,
 Larnaca,S3R21,opta,AEK Larnaca,86,Alki Larnaca (86)
+Trnava,S3R21,bzzoiro,FC Spartak Trnava,86,
 Trnava,S3R21,n20,Spartak Trnava,86,
 Trnava,S3R21,opta,Spartak Trnava,86,
+Breidablik,S3R20,bzzoiro,Breiðablik Kópavogur,86,
+England - U21,S3R20,bzzoiro,England,86,
 England - U21,S3R20,n20,England,86,
+England - U21,S3R20,oddsapi,England,86,
+Inter Miami,S3R20,oddsapi,Inter Milan,82,
+Jaro,S3R20,bzzoiro,FF Jaro,86,JKS Jarosław (86) | Tegevajaro Miyazaki (86)
 Jaro,S3R20,clubelo,Shinnik Jaroslaw,86,
 Jaro,S3R20,n20,FF Jaro,86,
+Auckland City,S3R19,bzzoiro,Auckland City U23,87,Auckland FC (86)
 Auckland City,S3R19,n20,Auckland FC,86,
+Boca,S3R19,bzzoiro,Boca Juniors,86,Boca Juniors de Cali (86)
 Boca,S3R19,clubelo,Boca Juniors,86,
 Boca,S3R19,n20,Boca Juniors,86,
+Danmark - U21,S3R19,bzzoiro,Denmark U19,82,
 Mamelodi Sundowns,S3R19,clubelo,Mamelodi Sundown,97,
+Salernitana,S3R19,bzzoiro,US Salernitana 1919,86,
+Urawa,S3R18,bzzoiro,Urawa Red Diamonds,86,
 Urawa,S3R18,clubelo,Urawa Reds,86,
 Urawa,S3R18,n20,Urawa Red Diamonds,86,
 Fram,S3R17,n20,Fram Reykjavík,86,
+Fram,S3R17,oddsapi,Framlingham Town FC,86,
+Örebro Syrianska,S3R17,bzzoiro,CD Ebro,86,Syria (86) | Örebro SK (86)
 Örebro Syrianska,S3R17,clubelo,Ebro,86,
 Örebro Syrianska,S3R17,n20,Syria,86,
+Örebro Syrianska,S3R17,oddsapi,Syrianska FC,86,Örebro SK (86)
 Braunschweig,S3R16,n20,Eintracht Braunschweig,86,
+Braunschweig,S3R16,oddsapi,Eintracht Braunschweig,86,
 Braunschweig,S3R16,opta,FT Braunschweig,89,Braunschweiger SC Acosta (86) | Braunschweiger TSV Eintracht 1895 (86)
+Heidenheim,S3R16,bzzoiro,1. FC Heidenheim,91,
+Heidenheim,S3R16,oddsapi,1. FC Heidenheim,91,
+Saarbrücken,S3R16,bzzoiro,1. FC Saarbrücken,92,
+Saarbrücken,S3R16,oddsapi,1. FC Saarbrücken,92,
+Wimbledon,S3R16,oddsapi,AFC Wimbledon,flere,Wimbledon
 Charlton,S3R14,n20,Charlton Athletic,86,
 Wycombe,S3R14,n20,Wycombe Wanderers,86,
 AB,S2R6,clubelo,ABB,80,ABC (80)
+AB,S2R6,oddsapi,AaB,80,
+Ludogorets,S2R51,oddsapi,PFC Ludogorets Razgrad,90,
+Albacete,S2R5,bzzoiro,Albacete Balompié,86,
 Gimnastica Segoviana,S2R5,clubelo,Segoviana,86,
+Guadalajara,S2R5,bzzoiro,Guadalajara,flere,CD Guadalajara
 Almeria,S2R49,n20,Almería,flere,Almeria
 Guimaraes,S2R48,n20,Vitoria de Guimaraes,86,
 Guimaraes,S2R48,opta,Güímar,86,Vitória Guimarães (86) | Vitória Guimarães II (86)
 Mlada Boleslav,S2R48,n20,Mladá Boleslav,flere,Mlada Boleslav
 Rapid Wien,S2R48,opta,Rapid Wien II,87,Rapid (86)
+Bochum,S2R47,bzzoiro,VfL Bochum 1848,86,VfL Bochum 1848 II (86)
 Valladolid,S2R46,n20,Real Valladolid,86,
 Steaua Bukarest,S2R42,opta,CSA Steaua,86,CSA Steaua Bucureşti (86) | Steaua Nord (86)
 Slovan Bratislava,S2R32,clubelo,Slovan,86,
+Ferencvaros,S2R30,bzzoiro,Ferencváros TC,88,
+Ferencvaros,S2R30,oddsapi,Ferencváros TC,88,
 Hertha Berlin,S2R30,n20,Hertha BSC,86,
 Ostrava,S2R30,n20,Banik Ostrava,flere,Baník Ostrava
 Plymouth,S2R30,n20,Plymouth Argyle,86,Plymouth Parkway (86)
+Babelsberg,S2R3,bzzoiro,SV Babelsberg 03,87,
 Bradford,S2R3,n20,Bradford City,86,
+FC Andorra,S2R3,bzzoiro,Andorra,flere,FC Andorra
 FC Andorra,S2R3,n20,FC Andorra,flere,Andorra
+FC Andorra,S2R3,oddsapi,Andorra CF,flere,Andorra
 Slavia Prag,S2R29,n20,Slavia Prague,92,
+Celje,S2R28,bzzoiro,NK Celje,86,
 Celje,S2R28,n20,NK Celje,86,
+Celje,S2R28,oddsapi,NK Celje,86,
+Cracovia,S2R28,bzzoiro,Cracovia,flere,KS Cracovia
 Rakow,S2R28,n20,Raków Częstochowa,86,Wieczysta Kraków (86) | Wisła Kraków (86)
+Cercle Brügge,S2R27,oddsapi,Cercle Brugge KSV,87,
+Maribor,S2R26,bzzoiro,NK Maribor,86,
 Shamrock,S2R26,n20,Shamrock Rovers,86,
+Batumi,S2R25,bzzoiro,Dinamo Batumi,86,
+Batumi,S2R25,oddsapi,FC Dinamo Batumi,86,
 Batumi,S2R25,opta,Batu,86,Dinamo Batumi (86)
+Stjarnan,S2R25,bzzoiro,Stjarnan Garðabær,86,
 Zalgiris,S2R25,n20,FK Kauno Žalgiris,86,
+Bohemians,S2R19,bzzoiro,Bohemian FC,94,Bohemians Praha 1905 (86)
 Bohemians,S2R19,n20,Bohemian FC,94,Bohemians 1905 (86)
 Sporting Gijon,S2R19,n20,Sporting Gijon,flere,Sporting Gijón
+Syrien,S2R19,oddsapi,Syrianska FC,86,
+Amorebieta,S2R18,bzzoiro,SD Amorebieta,87,
+Amorebieta,S2R18,oddsapi,SD Amorebieta,87,
+Mali,S2R18,oddsapi,Famalicão,86,
 Düsseldorf,S2R17,n20,Fortuna Düsseldorf,86,
+Olympiakos,S2R17,bzzoiro,Olympiacos FC,90,
 Olympiakos,S2R17,n20,Olympiacos,90,
+Regensburg,S2R17,bzzoiro,SSV Jahn Regensburg,86,SSV Jahn Regensburg II U21 (86)
 Regensburg,S2R17,n20,Jahn Regensburg,86,
+Regensburg,S2R17,oddsapi,Jahn Regensburg,86,
+Wehen,S2R17,bzzoiro,SV Wehen Wiesbaden,86,
 Wehen,S2R17,n20,Wehen Wiesbaden,86,
+Wehen,S2R17,oddsapi,Wehen Wiesbaden,86,
 Wehen,S2R17,opta,SV Wehen 1926 Wiesbaden,86,Wehen Wiesbaden (86)
 Oxford United,S2R16,clubelo,Oxford,86,
+Antwerpen,S2R14,bzzoiro,Royal Antwerp FC,86,Royal Antwerp FC B (86)
 Antwerpen,S2R14,n20,Royal Antwerp,86,
+Antwerpen,S2R14,oddsapi,Royal Antwerp FC,86,
 Peterborough,S2R14,clubelo,Peterboro,86,
 Peterborough,S2R14,n20,Peterborough United,86,
 Hesperange,S1R8,n20,Espérance,84,
+1860 München,S1R57,bzzoiro,TSV 1860 München,86,
 1860 München,S1R57,clubelo,München 60,91,
+1860 München,S1R57,oddsapi,TSV 1860 München,86,
 Cartagines,S1R57,clubelo,CS Cartaginés,87,
 Herediano,S1R57,clubelo,CS Herediano,86,
 Rot Weiss Essen,S1R57,clubelo,Essen,86,
 Northampton,S1R55,n20,Northampton Town,86,Southampton (82)
+Rizespor,S1R55,bzzoiro,Çaykur Rizespor,86,
+Rizespor,S1R55,oddsapi,Çaykur Rizespor,86,
+Leon,S1R54,bzzoiro,Club León,86,Cultural Leonesa (86) | Leones FC (86)
+Leon,S1R54,oddsapi,Cultural Leonesa,86,
 Tigres,S1R54,clubelo,Tigre,91,
+Vitesse,S1R54,oddsapi,Vitesse Arnhem,86,
 Vitesse,S1R54,opta,Vitesse [6tepujrt0kkdtl1123z9dtclw] (69),flere,Vitesse [6hsriqr3ybvyg94w2k19oal50] (69)
 Zesco United,S1R53,n20,United FC,86,
+Zesco United,S1R53,oddsapi,AFC United,86,Ascot United FC (83)
 Melbourne CIty,S1R51,clubelo,Melbourne City F,93,Melbourne Victor (80)
 ADO den Haag,S1R50,clubelo,Den Haag,86,
 APOEL Nicosia,S1R50,n20,Hapoel Beer Sheva,86,
 Cape Town City,S1R50,clubelo,Cape Town City F,93,
+Omonia,S1R50,bzzoiro,ALS Omonia,86,Omonia Aradippou (86) | Omonia Nicosia (86)
 Omonia,S1R50,n20,Omonia Nicosia,86,
+Omonia,S1R50,oddsapi,Omonoia FC,92,
 Sparta Rotterdam,S1R50,clubelo,Sparta,86,
 Mansfield,S1R5,n20,Mansfield Town,86,Banfield (82)
 Melbourne Victory,S1R49,clubelo,Melbourne Victor,97,
+St Gallen,S1R49,bzzoiro,FC St. Gallen 1879,86,
+FC Santa Coloma,S1R47,oddsapi,UE Santa Coloma,89,
+UE Santa Coloma,S1R47,bzzoiro,FC Santa Coloma,89,
 UE Santa Coloma,S1R47,clubelo,Santa Coloma,89,
 FSV Frankfurt,S1R43,clubelo,Frankfurt,86,
 Roda,S1R43,n20,Roda JC Kerkrade,86,Rodina (80)
+Roda,S1R43,oddsapi,Roda JC,86,
+Schott Mainz,S1R43,bzzoiro,TSV Schott Mainz,86,
 Schott Mainz,S1R43,clubelo,Mainz,86,
+Siroki Brijeg,S1R43,bzzoiro,NK Široki Brijeg,90,
+Zrinjski Mostar,S1R43,bzzoiro,HŠK Zrinjski Mostar,88,
+Zrinjski Mostar,S1R43,oddsapi,HŠK Zrinjski Mostar,88,
 Zrinjski Mostar,S1R43,opta,HŠK Zrinjski Mostar,88,Mosta (86) | Star (86)
 Cray Village,S1R42,opta,Villa,86,
+AEK Athen,S1R40,bzzoiro,AEK Athens,95,
 AEK Athen,S1R40,n20,AEK Athens,95,
+AEK Athen,S1R40,oddsapi,AEK Athens,95,
 AEK Athen,S1R40,opta,AEK Athens,95,
+Stabæk,S1R4,bzzoiro,Stabæk Fotball,86,
+Compostela,S1R39,bzzoiro,SD Compostela,87,
+Corinthians,S1R36,oddsapi,Rothwell Corinthians FC,86,
+Chateareaux,S1R35,bzzoiro,Châteauroux,82,
 Chateareaux,S1R35,clubelo,Chateauroux,82,
+Chateareaux,S1R35,oddsapi,Châteauroux,82,
 Chateareaux,S1R35,opta,Châteauroux,82,
 Galway,S1R35,n20,Galway United FC,86,
+Galway,S1R35,oddsapi,Galway United,86,
 Galway,S1R35,opta,Galway United,86,Galway Utd (86) | Galaxy (83)
+Waterford FC,S1R35,bzzoiro,Watford,88,
 Waterford FC,S1R35,clubelo,Watford,88,
+Rennes,S1R34,bzzoiro,CPB Rennes Bréquigny,86,Tour d'Auvergne de Rennes (86) | FC Renens (83)
+Reims,S1R33,bzzoiro,Stade de Reims,86,
+Reims,S1R33,oddsapi,Stade de Reims,86,
+Darmstadt,S1R31,bzzoiro,Darmstadt 98,86,
+Darmstadt,S1R31,oddsapi,SV Darmstadt 98,86,
 Swansea,S1R31,n20,Swansea City,86,
 Crewe Alexandra,S1R30,clubelo,Crewe,86,
 Oldenburg,S1R30,clubelo,Orenburg,82,
 Oldenburg,S1R30,n20,FC Orenburg,82,
+Austria Wien,S1R23,oddsapi,Austria,86,
+Dunajska Streda,S1R22,bzzoiro,DAC Dunajská Streda U19,86,
 Dunajska Streda,S1R22,n20,DAC 1904 Dunajska Streda,86,
 Dunajska Streda,S1R22,opta,DAC 1904 Dunajská Streda,86,DAC 1904 Dunajská Streda II (86)
+Mechelen,S1R22,bzzoiro,KV Mechelen,86,Patro Eisden Maasmechelen (86)
 Mechelen,S1R22,n20,KV Mechelen,86,
 Partick Thistle,S1R22,clubelo,Partick,86,
+Schweinfurt,S1R22,bzzoiro,1. FC Schweinfurt 05,86,
 Farul Constanta,S1R21,clubelo,Farul,86,
 Farul Constanta,S1R21,n20,FCV Farul Constanta,88,
 Santos,S1R21,n20,Santos Laguna,86,
+St. Patricks,S1R21,bzzoiro,Żabbar St. Patricks U21,86,
+St. Patricks,S1R21,oddsapi,St Patricks Athletic,86,
 Daugavpils,S1R20,clubelo,BFC Daugavpils,86,
 Riterai,S1R20,opta,Riteriai,93,
+Spanien - U21,S1R20,bzzoiro,Spain U19,80,
 Hafnafjordur,S1R19,n20,FH Hafnarfjörður,86,
 Hafnafjordur,S1R19,opta,FH Hafnarfjörður,86,ÍH Hafnarfjörður (86)
 Haka,S1R19,clubelo,FK Chayka,80,
 Holland - U21,S1R18,opta,Holland,86,
 Sarpsborg,S1R18,n20,Sarpsborg 08,86,
+Sarpsborg,S1R18,oddsapi,Sarpsborg,flere,Sarpsborg FK
+Valmiera,S1R18,bzzoiro,Almería,80,
 Valmiera,S1R18,clubelo,Almeria,80,
 Valmiera,S1R18,n20,Almería,80,
+Valmiera,S1R18,oddsapi,Almería,80,
 Colon,S1R17,clubelo,Colón de Santa F,86,Plaza Colonia (86)
+Colon,S1R17,oddsapi,Colne FC,80,
 Colon,S1R17,opta,Colón [64a7qygl90q6k3319f29fwduo] (79),flere,Colón [cj68g7psgmrw4nwka2pvpys6t] (70)
+Estudiantes,S1R17,bzzoiro,Estudiantes de La Plata,86,Estudiantes de Río Cuarto (86)
 Estudiantes,S1R17,opta,Estudiantes [91j32z6ga16tjj140ss2i24mt] (84),flere,Estudiantes Río Cuarto [40t5qm271m6s8i8r6hdlqdzv5] (78) | Estudiantes de Mérida [7jnlp25bo9l1b7naxbmn1txkp] (75)
 Energie Cottbus,S1R16,clubelo,Cottbus,86,
+FA2000,S1R16,bzzoiro,FA 2000,92,
 FA2000,S1R16,opta,FA 2000,92,
+Sundsvall,S1R16,bzzoiro,GIF Sundsvall,86,
+Sundsvall,S1R16,oddsapi,GIF Sundsvall,86,
+Unterhaching,S1R16,bzzoiro,SpVgg Unterhaching,86,
+Unterhaching,S1R16,oddsapi,SpVgg Unterhaching,86,
 VSK Aarhus,S1R16,clubelo,Aarhus,86,
 VSK Aarhus,S1R16,opta,VSK Århus,95,ASA Aarhus (80)
+Brage,S1R15,bzzoiro,IK Brage,86,
 Brage,S1R15,clubelo,Braga,80,
 Brage,S1R15,n20,Braga,80,
+Brage,S1R15,oddsapi,IK Brage,86,Braga (80)
 Östersunds,S1R15,clubelo,Öster,86,
 Burton,,n20,Burton Albion,86,
+Hørsholm,,bzzoiro,Hørsholm-Usserød IK,86,Horsham FC (80)
+Hørsholm,,oddsapi,Horsham FC,80,
 Hørsholm,,opta,Hørsholm-Usserød,86,Hørsholm-Usserød IK (86) | Horsham (80)
+Lokomotive Leipizig,,bzzoiro,1. FC Lokomotive Leipzig,92,
 Lokomotive Leipizig,,opta,Lokomotive Leipzig,97,1. FC Lokomotive Leipzig (92) | Lokomotiv (86)
 Wigan,,n20,Wigan Athletic,86,
+Ôrgryte,,bzzoiro,Örgryte IS,86,
+Ôrgryte,,oddsapi,Örgryte IS,86,
