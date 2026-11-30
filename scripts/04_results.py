@@ -18,7 +18,9 @@ from config import (
     get_current_round
 )
 from bzzoiro import Bzzoiro
-from team_aliases import known_names
+from team_aliases import known_names, source_name, learn, save_learned
+import atexit as _atexit
+_atexit.register(save_learned)   # lærte kildenavne -> data/team_names.csv
 
 CURRENT_ROUND   = get_current_round()
 SPORTSDB_BASE   = f'https://www.thesportsdb.com/api/v1/json/{SPORTSDB_API_KEY}'
@@ -55,7 +57,7 @@ except Exception:
 def _variants(name: str) -> list:
     """Alle kendte navne for et hold: vores navn, ELO-navn, lært feed-alias og den
     fælles aliasliste (team_aliases.py, inkl. forkortelser som "Athl." -> Athletic)."""
-    out = [name, _to_english(name), _ODDS_ALIASES.get(name), _ODDS_ALIASES.get(_to_english(name))]
+    out = [source_name(name, 'bzzoiro'), name, _to_english(name), _ODDS_ALIASES.get(name), _ODDS_ALIASES.get(_to_english(name))]
     out += known_names(name) + known_names(_to_english(name))
     return list(dict.fromkeys(v for v in out if v))
 
@@ -279,7 +281,8 @@ if df_rnd.empty:
     print('⚠ Ingen kampe for denne runde — kør 01_kampe.py først')
     sys.exit(0)
 
-_bzz = Bzzoiro(BZZOIRO_TOKEN, variants=_variants)
+_bzz = Bzzoiro(BZZOIRO_TOKEN, variants=_variants,
+               learn=lambda ours, theirs: learn(ours, 'bzzoiro', theirs))
 if not _bzz.enabled:
     print('  ℹ Bzzoiro sprunget over (ingen BZZOIRO_TOKEN) — bruger SportsDB/N20')
 

@@ -37,6 +37,9 @@ print(f'Odds-pipeline: sæson {CURRENT_SEASON}, runde {CURRENT_ROUND}')
 # ══════════════════════════════════════════════════════════════════════════
 
 from team_aliases import TEAM_ALIASES   # fælles aliasliste (også brugt af 04 og 06)
+from team_aliases import source_name, source_value, learn, save_learned   # navnebiblioteket
+import atexit as _atexit
+_atexit.register(save_learned)   # lærte kildenavne skrives til data/team_names.csv
 
 _V2C = {}
 for canon, variants in TEAM_ALIASES.items():
@@ -270,6 +273,8 @@ def _cache_age_days(path):
     except Exception:
         return 10**6
 
+_OPTA_ID = {}   # Opta contestantId -> rating (alle klubber, også dem med samme navn)
+
 def _opta_long(df):
     """Én række pr. navnevariant (prioritet: navn < kort navn < klubnavn)."""
     rows = []
@@ -280,6 +285,8 @@ def _opta_long(df):
             x['_club'] = x.index          # samme klub = samme række i kilden
             rows.append(x)
     L = pd.concat(rows, ignore_index=True)
+    if 'contestantId' in df.columns:
+        _OPTA_ID.update({i: r for i, r in zip(df['contestantId'], df['rating']) if pd.notna(i)})
     L['_norm'] = L['team_variant'].apply(_norm)
     # Tvetydigt navn = bruges af flere klubber (fx 'atletico', 'inter', 'sporting').
     # Kun sidste udvej i _rank — ellers kan et hold få en anden klubs rating.
@@ -298,7 +305,7 @@ def _load_opta():
         if len(d) > 1000:
             d['fetched'] = datetime.date.today().isoformat()
             if _cache_age_days(_OPTA_CACHE) >= 7:   # reserve-cache højst ugentligt (filen er ~1 MB)
-                d[['team', 'short_name', 'club_name', 'rating', 'rank', 'fetched']].to_csv(_OPTA_CACHE, index=False)
+                d[[c for c in ('team', 'short_name', 'club_name', 'rating', 'rank', 'contestantId', 'fetched') if c in d.columns]].to_csv(_OPTA_CACHE, index=False)
             print(f'  Opta: {len(d)} hold (theanalyst.com, i dag)')
             return _opta_long(d)
         print(f'  ⚠ Opta (theanalyst): kun {len(d)} hold')
@@ -387,9 +394,6 @@ def _load_clubelo():
     print('  ⚠ Ingen klub-ELO i denne kørsel (clubelo.com svarer ikke, og ingen cache endnu)')
     return pd.DataFrame()
 
-# Klubber ClubElo ikke har (dansk 1. division m.fl.). Uden denne liste ville
-# fuzzy-match give fx "Aarhus Fremad" AGF's ELO ("Aarhus").
-_NO_CLUBELO = {'Aarhus Fremad', 'Hvidovre', 'Hillerød'}
 
 opta_df = _load_opta()
 elo_df = _load_clubelo()
@@ -417,8 +421,19 @@ def _rank_names(team):
     out |= {_expand_abbr(x) for x in out}
     return sorted(out, key=lambda x: (-len(x), x))
 
-def _rank(team, df, val_col, cutoff=88):
+def _rank(team, df, val_col, cutoff=88, src=None):
     if df.empty: return None
+    # 1) Navnebiblioteket (data/team_names.csv): kildens eget navn for holdet
+    if src:
+        v = source_name(team, src)
+        if v == '-':
+            return None           # findes ikke hos kilden — gæt ikke
+        if src == 'opta' and source_value(team, 'opta_id') in _OPTA_ID:
+            return _OPTA_ID[source_value(team, 'opta_id')]
+        if v:
+            ex = df[df['_norm'] == _norm(v)]
+            if not ex.empty:
+                return ex[val_col].values[0]
     names = _rank_names(team)
     amb = df['_amb'] if '_amb' in df.columns else pd.Series(False, index=df.index)
     # 1) entydige navne (mest specifikke først), 2) tvetydige som sidste udvej
@@ -459,10 +474,8 @@ NATIONAL_LEAGUES = {'Landskamp', 'VM', 'Nations League'}
 
 def _elo_rank(team, league):
     if league in NATIONAL_LEAGUES:
-        return _rank(team, nat_elo_df, 'elo')
-    if team in _NO_CLUBELO:
-        return None
-    return _rank(team, elo_df, 'Elo')
+        return _rank(team, nat_elo_df, 'elo', src='natelo')
+    return _rank(team, elo_df, 'Elo', src='clubelo')
 
 # ── Odds API ──────────────────────────────────────────────────────────────
 _odds_cache = {}
@@ -497,6 +510,10 @@ def _get_match_odds(home, away, league):
     sport_keys = sport_key if isinstance(sport_key, (list, tuple)) else [sport_key]
     hc = _canon_set(home) | _canon_set(resolve_team(home))
     ac = _canon_set(away) | _canon_set(resolve_team(away))
+    for _t, _set in ((home, hc), (away, ac)):
+        _lib = source_name(_t, 'oddsapi')
+        if _lib and _lib != '-':
+            _set.add(_norm(_lib))
     for sk in sport_keys:
         events = _fetch_league(sk)
         for ev in events:
@@ -542,6 +559,9 @@ def _get_match_odds(home, away, league):
                 inv_h = 1/oh; inv_a = 1/oa; inv_d = 1/od if od else 0
                 s = inv_h + inv_a + inv_d
                 if s == 0: continue
+                _fh = ev.get('home_team') if direct else ev.get('away_team')
+                _fa = ev.get('away_team') if direct else ev.get('home_team')
+                learn(home, 'oddsapi', _fh); learn(away, 'oddsapi', _fa)   # navnebiblioteket
                 if matched_fuzzy:  # lær alias fra ligaens feed (Option A)
                     _record_odds_alias(home, ev.get('home_team') if direct else ev.get('away_team'))
                     _record_odds_alias(away, ev.get('away_team') if direct else ev.get('home_team'))
@@ -574,7 +594,8 @@ def _rec_lr(o1, ox, o2, elo_home, elo_away):
 # Bzzoiro: konsensus-odds som RESERVE (kun når The Odds API ikke har kampen)
 # og modelforudsigelser til logbogen. Samme navnevarianter som odds-opslaget.
 _bzz = Bzzoiro(BZZOIRO_TOKEN,
-               variants=lambda n: [n] + TEAM_ALIASES.get(n, []) + [_HM_ELO.get(n)])
+               variants=lambda n: [source_name(n, 'bzzoiro'), n] + TEAM_ALIASES.get(n, []) + [_HM_ELO.get(n)],
+               learn=lambda ours, theirs: learn(ours, 'bzzoiro', theirs))
 
 # Hent kampe for aktuel runde
 df_matches = pd.read_csv(MATCHES_CSV)
@@ -629,7 +650,7 @@ for _, m in df_rnd.iterrows():
         # Opta Power Rankings har kun klubber — landshold ville matche klubber med samme navn
         oh = oa = None
         if canonical_league not in NATIONAL_LEAGUES:
-            oh = _rank(home, opta_df, 'rating'); oa = _rank(away, opta_df, 'rating')
+            oh = _rank(home, opta_df, 'rating', src='opta'); oa = _rank(away, opta_df, 'rating', src='opta')
         _opta_diag(home, away, oh, oa, canonical_league)
         eh = int(eh) if eh is not None else None
         ea = int(ea) if ea is not None else None
@@ -666,8 +687,8 @@ for _, m in df_rnd.iterrows():
     ea = _elo_rank(away, canonical_league)
     oh = oa = None
     if canonical_league not in NATIONAL_LEAGUES:   # Opta har kun klubber
-        oh = _rank(home, opta_df, 'rating')
-        oa = _rank(away, opta_df, 'rating')
+        oh = _rank(home, opta_df, 'rating', src='opta')
+        oa = _rank(away, opta_df, 'rating', src='opta')
     _opta_diag(home, away, oh, oa, canonical_league)
     eh = int(eh) if eh is not None else None
     ea = int(ea) if ea is not None else None
@@ -798,6 +819,9 @@ def _n20_variants(name):
 def _n20_all_variants(name):
     """N20-normaliserede navne for et hold: kupon-navn, TEAM_ALIASES og hold_mapping."""
     out = list(_n20_variants(name))
+    _lib = source_name(name, 'n20')
+    if _lib and _lib != '-' and _n20_norm(_lib) not in out:
+        out.insert(0, _n20_norm(_lib))
     alt = _HM_ELO.get(name)
     if alt:
         out += [v for v in _n20_variants(alt) if v not in out]
@@ -821,9 +845,11 @@ def _n20_find(home, away, items):
     hv, av = _n20_all_variants(home), _n20_all_variants(away)
     for it in items:
         if _n20_name_ok(hv, it['team']) and it.get('opponent') and _n20_name_ok(av, it['opponent']):
+            learn(home, 'n20', it['team']); learn(away, 'n20', it['opponent'])
             return it
     for it in items:   # ombyttet: N20 lister kampen fra udeholdets side
         if _n20_name_ok(av, it['team']) and it.get('opponent') and _n20_name_ok(hv, it['opponent']):
+            learn(home, 'n20', it['opponent']); learn(away, 'n20', it['team'])
             return dict(it, prob_1=it['prob_2'], prob_2=it['prob_1'],
                         elo_home=it.get('elo_away'), elo_away=it.get('elo_home'))
     return None

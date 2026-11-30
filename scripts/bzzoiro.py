@@ -25,11 +25,13 @@ _STRIP = {'fc', 'afc', 'sc', 'cf', 'fk', 'if', 'bk', 'ac', 'sk', 'ssc', 'cd', 'u
 
 
 class Bzzoiro:
-    def __init__(self, token, variants=None, log=print):
-        """variants(name) -> liste af kendte navne for et hold (vores navn først)."""
+    def __init__(self, token, variants=None, log=print, learn=None):
+        """variants(name) -> liste af kendte navne for et hold (vores navn først).
+        learn(vores_navn, bzzoiro_navn) kaldes for begge hold ved et sikkert kampmatch."""
         self.token = (token or '').strip()
         self.headers = {'Authorization': f'Token {self.token}'}
         self.variants = variants or (lambda n: [n])
+        self.learn = learn
         self.log = log
         self.calls = 0
         self._days = {}
@@ -115,7 +117,12 @@ class Bzzoiro:
             if best[0] >= MATCH_THRESHOLD:
                 break
         if best[0] >= MATCH_THRESHOLD:
-            return best[1], best[2]
+            ev, sw = best[1], best[2]
+            if self.learn and best[0] >= 85:
+                eh, ea = ev.get('home_team', ''), ev.get('away_team', '')
+                self.learn(home, ea if sw else eh)
+                self.learn(away, eh if sw else ea)
+            return ev, sw
         return None, False
 
     # ── Data ─────────────────────────────────────────────────────────────

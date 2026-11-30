@@ -7,6 +7,47 @@ Før lå listen kun i 02, så 04 og 06 kendte ikke fx "Athl. Bilbao" = Athletic 
 """
 from unidecode import unidecode
 
+# Dansk → engelsk for de mest almindelige landshold-navne.
+# Bruges som elo_name på nye entries, så TheSportsDB kan finde dem.
+# Tilføj nye lande her hvis nødvendigt.
+DAN_TO_ENG_LAND: dict[str, str] = {
+    'Albanien': 'Albania', 'Algeriet': 'Algeria', 'Angola': 'Angola',
+    'Argentina': 'Argentina', 'Armenien': 'Armenia', 'Australien': 'Australia',
+    'Belgien': 'Belgium', 'Bolivia': 'Bolivia', 'Bosnien': 'Bosnia and Herzegovina',
+    'Brasilien': 'Brazil', 'Bulgarien': 'Bulgaria', 'Canada': 'Canada',
+    'Chile': 'Chile', 'Colombia': 'Colombia', 'Costa Rica': 'Costa Rica',
+    'Cypern': 'Cyprus', 'Danmark': 'Denmark', 'Ecuador': 'Ecuador',
+    'Egypten': 'Egypt', 'El Salvador': 'El Salvador', 'England': 'England',
+    'Estland': 'Estonia', 'Finland': 'Finland', 'Frankrig': 'France',
+    'Georgien': 'Georgia', 'Ghana': 'Ghana', 'Gibraltar': 'Gibraltar',
+    'Grækenland': 'Greece', 'Holland': 'Netherlands', 'Honduras': 'Honduras',
+    'Ungarn': 'Hungary', 'Irland': 'Ireland', 'Island': 'Iceland',
+    'Israel': 'Israel', 'Italien': 'Italy', 'Elfenbenskysten': 'Ivory Coast',
+    'Jamaica': 'Jamaica', 'Japan': 'Japan', 'Jordan': 'Jordan',
+    'Kazakhstan': 'Kazakhstan', 'Kenya': 'Kenya', 'Kroatien': 'Croatia',
+    'Letland': 'Latvia', 'Litauen': 'Lithuania', 'Lituaen': 'Lithuania',
+    'Luxembourg': 'Luxembourg', 'Mali': 'Mali', 'Mexico': 'Mexico',
+    'Moldova': 'Moldova', 'Montenegro': 'Montenegro', 'Marokko': 'Morocco',
+    'Mozambique': 'Mozambique', 'New Zealand': 'New Zealand', 'Nicaragua': 'Nicaragua',
+    'Nigeria': 'Nigeria', 'Nordirland': 'Northern Ireland',
+    'Nordmakedonien': 'North Macedonia', 'Norge': 'Norway',
+    'Panama': 'Panama', 'Paraguay': 'Paraguay', 'Peru': 'Peru',
+    'Polen': 'Poland', 'Portugal': 'Portugal', 'Qatar': 'Qatar',
+    'Rumænien': 'Romania', 'Rusland': 'Russia', 'San Marino': 'San Marino',
+    'Saudi Arabien': 'Saudi Arabia', 'Senegal': 'Senegal',
+    'Serbien': 'Serbia', 'Skotland': 'Scotland', 'Slovakiet': 'Slovakia',
+    'Slovenien': 'Slovenia', 'Spanien': 'Spain', 'Sverige': 'Sweden',
+    'Schweiz': 'Switzerland', 'Sydafrika': 'South Africa', 'Sydkorea': 'South Korea',
+    'Tjekkiet': 'Czech Republic', 'Tunesien': 'Tunisia', 'Tyrkiet': 'Turkey',
+    'Tyskland': 'Germany', 'USA': 'USA', 'Ukraine': 'Ukraine',
+    'Uruguay': 'Uruguay', 'Uzbekistan': 'Uzbekistan', 'Venezuela': 'Venezuela',
+    'Wales': 'Wales', 'Østrig': 'Austria',
+    # Afkortede/alternative stavemåder
+    'Bosnien-Hercegovina': 'Bosnia and Herzegovina',
+    'Nordmakedonien': 'North Macedonia', 'Makedonien': 'North Macedonia',
+    'Elfenbenskysten': 'Ivory Coast', 'Côte d\'Ivoire': 'Ivory Coast',
+}
+
 TEAM_ALIASES = {
     'FC København':       ['FC København','F.C. København','FC Copenhagen','Copenhagen','FCK','FC Kbh'],
     'Brøndby':            ['Brøndby IF','Brøndby','Brondby IF','Brondby','BIF'],
@@ -208,3 +249,97 @@ def known_names(name):
     """Alle kendte stavemåder for holdet (tom liste hvis ukendt)."""
     c = canonical(name)
     return list(dict.fromkeys([c] + list(TEAM_ALIASES.get(c, [])))) if c else []
+
+
+# ── Navnebibliotek (data/team_names.csv) ─────────────────────────────────
+# Én række pr. kuponnavn, én kolonne pr. kilde med kildens eget navn for holdet.
+# Bygges af tools/build_team_names.py; pipelinen lærer selv nye navne ved sikre
+# kampmatch (begge hold i samme kamp). "-" = findes ikke hos kilden.
+# Manuelle rettelser i filen vinder altid (udfyldte celler overskrives aldrig).
+import os as _os
+LIB_PATH = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+                         'data', 'team_names.csv')
+SOURCES = ['clubelo', 'opta', 'oddsapi', 'bzzoiro', 'n20', 'natelo']
+LIB_COLS = ['navn', 'type', 'sidst_set'] + SOURCES + ['opta_id', 'note']
+_LIB = None
+_LEARNED = {}   # (navn, kilde) -> kildenavn
+
+
+def _load_lib():
+    global _LIB
+    if _LIB is not None:
+        return _LIB
+    _LIB = {}
+    try:
+        import csv
+        with open(LIB_PATH, encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                if r.get('navn'):
+                    _LIB[r['navn']] = r
+    except FileNotFoundError:
+        pass
+    # Bibliotekets navne bliver også almindelige aliaser (så 02/04/06 kender dem)
+    for navn, r in _LIB.items():
+        names = [r.get(s, '') for s in SOURCES]
+        names = [x for x in names if x and x != '-']
+        if not names:
+            continue
+        key = canonical(navn) or navn
+        al = TEAM_ALIASES.setdefault(key, [key])
+        for x in [navn] + names:
+            if x not in al:
+                al.append(x)
+    _build_index()
+    return _LIB
+
+
+def source_name(name, source):
+    """Kildens navn for holdet: str, '-' (findes ikke hos kilden) eller None (ukendt)."""
+    lib = _load_lib()
+    r = lib.get(str(name).strip())
+    if r is None:
+        c = canonical(name)
+        r = lib.get(c) if c else None
+    v = (r or {}).get(source, '') or _LEARNED.get((name, source), '')
+    return v or None
+
+
+def source_value(name, col):
+    r = _load_lib().get(str(name).strip()) or {}
+    return r.get(col) or None
+
+
+def learn(name, source, src_name):
+    """Gem kildens navn for holdet (kun hvis cellen er tom). Kaldes ved sikre kampmatch."""
+    name, src_name = str(name).strip(), str(src_name).strip()
+    if not name or not src_name or source not in SOURCES:
+        return
+    r = _load_lib().get(name)
+    if r and r.get(source):
+        return
+    _LEARNED.setdefault((name, source), src_name)
+
+
+def save_learned(log=print):
+    """Skriv lærte navne til biblioteket (nye rækker oprettes efter behov)."""
+    if not _LEARNED:
+        return 0
+    import csv
+    lib = _load_lib()
+    n = 0
+    for (name, source), v in _LEARNED.items():
+        r = lib.setdefault(name, {c: '' for c in LIB_COLS} | {'navn': name})
+        if not r.get(source):
+            r[source] = v
+            n += 1
+            log(f'  📚 Navnebibliotek: {name} -> {source}: {v}')
+    rows = list(lib.values())
+    with open(LIB_PATH, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=LIB_COLS, extrasaction='ignore')
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c, '') for c in LIB_COLS})
+    _LEARNED.clear()
+    return n
+
+_load_lib()   # berig TEAM_ALIASES med navnebiblioteket ved import

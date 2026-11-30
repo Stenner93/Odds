@@ -1,0 +1,48 @@
+name: Navnebibliotek
+
+# Manuel: udfylder data/team_names.csv med kildernes holdnavne.
+# Bzzoiro og The Odds API kræver nøglerne (GitHub-secrets), derfor køres det her.
+# Odds API: ét kald pr. turnering (participants-endpointet, ~30 kald i alt).
+on:
+  workflow_dispatch:
+    inputs:
+      kilder:
+        description: 'Kilder (kommasepareret): bzzoiro, oddsapi, clubelo, opta, natelo, n20'
+        default: 'bzzoiro,oddsapi'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-pipeline
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Byg navnebibliotek
+        run: python tools/build_team_names.py --sources "${{ github.event.inputs.kilder }}"
+        env:
+          BZZOIRO_TOKEN: ${{ secrets.BZZOIRO_TOKEN }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      - name: Commit og push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/team_names.csv data/team_names_tjek.csv
+          git diff --cached --quiet && echo "Ingen ændringer" && exit 0
+          git commit -m "Auto: navnebibliotek opdateret [skip ci]"
+          for i in 1 2 3; do
+            git push && exit 0
+            git fetch origin main && git rebase origin/main || { git rebase --abort; exit 1; }
+          done
+          exit 1
