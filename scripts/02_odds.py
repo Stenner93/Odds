@@ -4,7 +4,7 @@
 Odds MC og Ensemble. Opdaterer odds.csv.
 Kræver: rapidfuzz, unidecode (installeres automatisk hvis mangler)
 """
-import os, sys, json, requests, datetime, io
+import os, sys, json, requests, datetime, io, re, html
 import pandas as pd
 import numpy as np
 
@@ -321,32 +321,75 @@ def _load_opta():
     return pd.DataFrame()
 
 # ── ClubElo ──────────────────────────────────────────────────────────────
-# Har fejlet i stilhed siden ca. runde 28 (ingen "ELO: N hold" i loggen). Prøver
-# nu https og http, logger statuskoden og falder tilbage til seneste cache.
+# API'et (api.clubelo.com) svarer ikke siden ca. runde 28 (timeout, også fra
+# GitHub). Hjemmesiden clubelo.com virker og har på HVER side den fulde rangliste
+# (~1.750 hold, dagsaktuel) — den læses som reserve. Seneste fund caches.
 _CLUBELO_CACHE = os.path.join(DATA_DIR, 'club_elo.csv')
 
-def _load_clubelo():
-    _d = datetime.date.today().isoformat()
-    for url in (f'https://api.clubelo.com/{_d}', f'http://api.clubelo.com/{_d}'):
+def _clubelo_api(_d):
+    for url in (f'http://api.clubelo.com/{_d}', f'https://api.clubelo.com/{_d}'):
         try:
-            r = requests.get(url, timeout=20, headers={'User-Agent': 'Mozilla/5.0'})
+            r = requests.get(url, timeout=10, headers={'User-Agent': 'Mozilla/5.0'})
             if r.status_code == 200 and r.text.startswith('Rank'):
                 df = pd.read_csv(io.StringIO(r.text))
                 if len(df) > 100:
-                    df['fetched'] = _d
-                    if _cache_age_days(_CLUBELO_CACHE) >= 7:
-                        df.to_csv(_CLUBELO_CACHE, index=False)
-                    print(f'  ELO: {len(df)} klubhold (clubelo.com)')
-                    return df
-            print(f'  ⚠ ClubElo {url.split(":")[0]}: HTTP {r.status_code}, {len(r.text)} bytes')
+                    print(f'  ELO: {len(df)} klubhold (api.clubelo.com)')
+                    return df[['Club', 'Elo']]
+            print(f'  ⚠ ClubElo-API {url.split(":")[0]}: HTTP {r.status_code}')
         except Exception as e:
-            print(f'  ⚠ ClubElo {url.split(":")[0]} fejlede: {str(e)[:100]}')
+            print(f'  ⚠ ClubElo-API {url.split(":")[0]} fejlede: {type(e).__name__}')
+        break   # http og https rammer samme døde server — spar ventetiden
+    return None
+
+def _slug_name(slug):
+    """'BristolRovers' -> 'Bristol Rovers', 'athletic-club' -> 'athletic club'."""
+    return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', slug).replace('-', ' ')
+
+def _clubelo_site():
+    try:
+        r = requests.get('https://clubelo.com/', timeout=30, headers={'User-Agent': 'Mozilla/5.0'})
+    except Exception as e:
+        print(f'  ⚠ clubelo.com fejlede: {type(e).__name__}')
+        return None
+    if r.status_code != 200:
+        print(f'  ⚠ clubelo.com: HTTP {r.status_code}')
+        return None
+    rows = []
+    for tr in re.findall(r'<tr>(.*?)</tr>', r.text, re.S):
+        m = re.search(r'<a href="/([^"]+)"><span class="NonAst">[^<]*</span>'
+                      r'<span class="Ast">([^<]+)</span></a></td><td class="r">(\d+)<', tr)
+        if m:
+            slug, name, elo = m.group(1), html.unescape(m.group(2)).strip(), int(m.group(3))
+            rows.append((name, elo))
+            if _norm(_slug_name(slug)) != _norm(name):   # visningsnavnet kan være afkortet
+                rows.append((_slug_name(slug), elo))
+    if len(rows) < 100:
+        print(f'  ⚠ clubelo.com: kun {len(rows)} rækker fundet (sidelayout ændret?)')
+        return None
+    df = pd.DataFrame(rows, columns=['Club', 'Elo']).drop_duplicates('Club')
+    print(f'  ELO: {df["Elo"].count()} klubnavne (clubelo.com-siden)')
+    return df
+
+def _load_clubelo():
+    _d = datetime.date.today().isoformat()
+    df = _clubelo_api(_d)
+    if df is None:
+        df = _clubelo_site()
+    if df is not None:
+        df = df.copy()
+        df['fetched'] = _d
+        df.to_csv(_CLUBELO_CACHE, index=False)
+        return df
     if os.path.exists(_CLUBELO_CACHE):
         df = pd.read_csv(_CLUBELO_CACHE)
         print(f"  ELO: {len(df)} klubhold fra cache (hentet {df['fetched'].iloc[0]})")
         return df
     print('  ⚠ Ingen klub-ELO i denne kørsel (clubelo.com svarer ikke, og ingen cache endnu)')
     return pd.DataFrame()
+
+# Klubber ClubElo ikke har (dansk 1. division m.fl.). Uden denne liste ville
+# fuzzy-match give fx "Aarhus Fremad" AGF's ELO ("Aarhus").
+_NO_CLUBELO = {'Aarhus Fremad', 'Hvidovre', 'Hillerød'}
 
 opta_df = _load_opta()
 elo_df = _load_clubelo()
@@ -417,6 +460,8 @@ NATIONAL_LEAGUES = {'Landskamp', 'VM', 'Nations League'}
 def _elo_rank(team, league):
     if league in NATIONAL_LEAGUES:
         return _rank(team, nat_elo_df, 'elo')
+    if team in _NO_CLUBELO:
+        return None
     return _rank(team, elo_df, 'Elo')
 
 # ── Odds API ──────────────────────────────────────────────────────────────

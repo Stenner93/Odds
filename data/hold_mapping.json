@@ -721,11 +721,11 @@
     "elo_name": "Breidablik"
   },
   {
-    "abbr": "BR1",
-    "type": "INT",
-    "land": "INT",
+    "abbr": "WER",
+    "type": "TYS",
+    "land": "TYS",
     "name": "Bremen",
-    "elo_name": "Bremen"
+    "elo_name": "Werder"
   },
   {
     "abbr": "BRN",
@@ -814,9 +814,9 @@
   {
     "abbr": "CA1",
     "type": "INT",
-    "land": "INT",
+    "land": "ENG",
     "name": "Cambridge Utd.",
-    "elo_name": "Cambridge Utd."
+    "elo_name": "Cambridge"
   },
   {
     "abbr": "CAM",
@@ -3164,11 +3164,11 @@
     "elo_name": "Norwich"
   },
   {
-    "abbr": "NO1",
-    "type": "INT",
-    "land": "INT",
+    "abbr": "NOT",
+    "type": "PL",
+    "land": "ENG",
     "name": "Nottingham",
-    "elo_name": "Nottingham"
+    "elo_name": "Forest"
   },
   {
     "abbr": "NOT",
