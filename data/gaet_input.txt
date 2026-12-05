@@ -1,19 +1,19 @@
-7. runde		MAL-ATB	STU-FRA	FEY-AJX	FCK-FCM	ARS-MAC	DOR-LEV	CAG-MIL	COV-IPS	BAR-ATM	JUV-SAS
-0	Anders Stenner	2	1	1	1	1	1	2	1	1	1
-0	Kasper Noer	2	1	2	1	1	1	2	1	1	1
-0	Nicolai Frederiksen	9	9	9	9	1	1	2	9	1	1
-0	Rasmus Jensen	2	9	2	2	1	1	2	9	1	1
-0	Søren Jakobsen	2	1	9	1	1	1	2	1	1	1
-0	Lars Huus	2	9	1	9	1	1	2	1	1	1
-0	Kasper Søndergaard	2	9	2	2	2	9	2	1	1	1
-0	Curt Christensen	2	1	9	9	1	1	2	1	1	1
-0	Inga Wamsler	2	1	9	1	1	1	2	9	1	1
-0	Morten Wamsler	2	9	1	1	1	1	2	1	9	1
-0	Ricky Frederiksen	2	9	2	9	1	1	2	1	1	1
-0	Tanja Wamsler	2	9	9	1	1	1	2	9	9	1
-0	Dennis Sveistrup	2	1	2	9	1	1	2	9	1	1
-0	Jørgen Frederiksen	1	1	9	9	9	1	2	9	1	1
-0	Benjamin Jakobsen	9	1	1	1	1	1	1	2	2	9
-0	Ole Albrechtsen	2	1	2	9	1	1	2	1	1	1
-0	Noah Wamsler	2	1	1	1	1	1	2	1	1	1
+8. runde		CHE-LIV	AGF-RFC	SCH-DOR	JUV-UDI	SEV-MAL	AST-PSG	BAR-MAC	ARS-RMA	LIV-POR	HAJ-FCN
+0	Morten Wamsler	2	1	9	1	1	2	1	9	1	1
+0	Nicolai Frederiksen	9	1	2	1	9	2	9	9	1	9
 0	Ualmindeligt inaktiv	0	0	0	0	0	0	0	0	0	0
+0	Søren Jakobsen	2	1	2	1	1	2	1	9	1	1
+0	Ole Albrechtsen	9	1	2	1	1	2	1	1	1	2
+0	Dennis Sveistrup	2	1	2	1	1	2	1	1	1	1
+0	Jørgen Frederiksen	9	1	9	1	1	9	9	9	9	2
+0	Kasper Søndergaard	2	1	9	1	1	2	1	9	1	1
+0	Kasper Noer	2	1	2	1	1	2	1	2	1	1
+0	Inga Wamsler	9	1	2	1	1	2	1	1	9	1
+0	Tanja Wamsler	9	1	9	1	1	2	1	9	9	1
+0	Benjamin Jakobsen	9	1	2	1	9	2	1	1	1	2
+0	Noah Wamsler	2	1	2	1	1	2	1	1	1	1
+0	Anders Stenner	2	1	2	1	1	2	1	1	1	1
+0	Curt Christensen	2	1	9	1	1	2	1	2	1	9
+0	Lars Huus	2	1	2	1	1	2	1	1	1	1
+0	Rasmus Jensen	2	1	2	1	1	2	1	9	1	9
+0	Ricky Frederiksen	2	1	2	1	1	2	1	9	1	1
