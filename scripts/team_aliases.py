@@ -210,6 +210,7 @@ TEAM_ALIASES = {
     'Levadia Tallinn':    ['Levadia Tallinn','FCI Levadia','Levadia','FC Levadia','FCI Levadia Tallinn'],
     'Flora Tallinn':      ['Flora Tallinn','FC Flora','Flora','FC Flora Tallinn'],
     'Malaga':             ['Malaga','Málaga','Málaga CF','Malaga CF'],
+    'Universitatea Craiova': ['Universitatea Craiova','Univ. Craiova','U Craiova','CS Universitatea Craiova','Universitatea Craiova 1948'],
 }
 
 # Forkortelser i kuponens/feeds' holdnavne ("Athl. Club", "Atl. Madrid", "Manchester Utd.")

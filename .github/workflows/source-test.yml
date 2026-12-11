@@ -4,6 +4,10 @@ name: Kildetest
 # Læser kun — ændrer ingen filer og committer intet. Rapporten står i loggen.
 on:
   workflow_dispatch:
+    inputs:
+      bzz_kampe:
+        description: 'Bzzoiro-opslag: "Hjemme|Ude|YYYY-MM-DD;..." (tom = spring over)'
+        default: ''
 
 permissions:
   contents: read
@@ -18,6 +22,12 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Bzzoiro-opslag
+        if: github.event.inputs.bzz_kampe != ''
+        run: python tools/bzz_lookup.py
+        env:
+          BZZOIRO_TOKEN: ${{ secrets.BZZOIRO_TOKEN }}
+          BZZ_MATCHES: ${{ github.event.inputs.bzz_kampe }}
       - name: Rækkevidde (ClubElo, N20)
         run: python tools/reach_test.py
       - name: Test kilder

@@ -854,6 +854,18 @@ def _n20_find(home, away, items):
                         elo_home=it.get('elo_away'), elo_away=it.get('elo_home'))
     return None
 
+def _n20_elo(item, *keys):
+    """N20-ELO; 1500.0 er N20's standardværdi for hold uden rating (fx *_global-
+    felterne i perioder) og må ikke bruges som rigtig ELO (gav STU-FRA 1500-1500)."""
+    for k in keys:
+        v = item.get(k)
+        try:
+            if v is not None and float(v) > 0 and float(v) != 1500.0:
+                return float(v)
+        except (TypeError, ValueError):
+            pass
+    return None
+
 def _n20_extract(item):
     team = (item.get('Team') or item.get('team') or item.get('home_team') or '')
     opp  = (item.get('Opponent') or item.get('opponent') or item.get('away_team') or '')
@@ -876,8 +888,8 @@ def _n20_extract(item):
             'team': str(team).strip(), 'opponent': str(opp).strip(),
             'prob_1': p1, 'prob_x': px, 'prob_2': p2,
             # N20 omdøbte felterne (dato-feedet har nu kun *_global)
-            'elo_home': item.get('Elo_Team') or item.get('elo_team') or item.get('Elo_Team_global'),
-            'elo_away': item.get('Elo_Opponent') or item.get('elo_opponent') or item.get('Elo_Opponent_global'),
+            'elo_home': _n20_elo(item, 'Elo_Team', 'elo_team', 'Elo_Team_global'),
+            'elo_away': _n20_elo(item, 'Elo_Opponent', 'elo_opponent', 'Elo_Opponent_global'),
         }
     except Exception: return None
 
@@ -886,7 +898,10 @@ def _fetch_n20_for_date(date_str):
         r = requests.get(
             f'https://numbertwenty.io/predict_grouped?date={date_str}&tz_offset=0',
             timeout=20, headers={'User-Agent': 'Mozilla/5.0'})
-        if r.status_code != 200: return []
+        if r.status_code != 200:
+            print(f'  ⚠ N20 {date_str}: HTTP {r.status_code}'
+                  + (' (N20 afviser GitHub-maskiner)' if r.status_code == 403 else ''))
+            return []
         raw = r.json()
         items = raw if isinstance(raw, list) else raw.get('matches', [])
         return [m for m in (_n20_extract(i) for i in items) if m]
