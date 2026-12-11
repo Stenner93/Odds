@@ -4599,6 +4599,13 @@
     "elo_name": "St Gillis"
   },
   {
+    "abbr": "UNC",
+    "type": "INT",
+    "land": "INT",
+    "name": "Univ. Craiova",
+    "elo_name": "Univ. Craiova"
+  },
+  {
     "abbr": "UNT",
     "type": "TYS",
     "land": "TYS",
