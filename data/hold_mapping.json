@@ -2849,6 +2849,13 @@
     "elo_name": "Man United"
   },
   {
+    "abbr": "MAU",
+    "type": "ENG",
+    "land": "ENG",
+    "name": "Manchester Utd",
+    "elo_name": "Man United"
+  },
+  {
     "abbr": "MA2",
     "type": "ENG",
     "land": "ENG",
