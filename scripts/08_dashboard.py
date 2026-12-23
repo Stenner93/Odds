@@ -317,6 +317,14 @@ _sp_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '09_startpag
 try:
     _spec = _ilu.spec_from_file_location('startpage', _sp_path)
     _sp = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_sp)
+    # Afdelingsprognose (11_forecast.py) beregnes FØR forsiden, som viser et uddrag
+    _fc = None
+    try:
+        _spec = _ilu.spec_from_file_location('forecast', os.path.join(os.path.dirname(_sp_path), '11_forecast.py'))
+        _fc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_fc)
+        _fc.run(DATA_DIR, verbose=False)
+    except Exception as _e:
+        print(f'  ⚠ Afdelingsprognose fejlede: {_e}')
     _fs_style, _fs_nav, _fs_page = _sp.build_forside_pieces(DATA_DIR)
     # 1) scopede styles ind i <head>
     _html = _html.replace('</head>', _fs_style + '\n</head>', 1)
@@ -355,9 +363,6 @@ try:
         print(f'  ⚠ H2H-program fejlede: {_e}')
     # Prognose for afdelingen (11_forecast.py) — øverst efter stillingen
     try:
-        _spec = _ilu.spec_from_file_location('forecast', os.path.join(os.path.dirname(_sp_path), '11_forecast.py'))
-        _fc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_fc)
-        _fc.run(DATA_DIR, verbose=False)
         _fc_style, _fc_card = _fc.build_forecast_card(DATA_DIR, focus_player=_sp.FOCUS_PLAYER)
         _anchor = '<div class="card" id="my-h2h-card" style="display:none"></div>'
         if _fc_card and _anchor in _html:

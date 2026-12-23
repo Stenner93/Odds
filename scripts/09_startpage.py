@@ -15,7 +15,7 @@ dashboardets egne klasser.
 Kan også køres standalone for at bygge en preview-fil:
     python scripts/09_startpage.py [output.html]
 """
-import os, sys, html, datetime as _dt
+import os, sys, html, json, datetime as _dt
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 import pandas as pd
@@ -112,6 +112,33 @@ def _switch_at(wm_s, rnd):
     return _dt.datetime(f.year, f.month, f.day, tzinfo=_CPH)
 
 # ═══════════════════════════════════════════════════════════════════════════
+def _forecast_strip(data_dir, focus_player):
+    """Kompakt prognose-linje til forsidens Stilling-kort (fra 11_forecast.py)."""
+    try:
+        fc = pd.read_csv(os.path.join(data_dir, 'standings_forecast.csv'))
+        meta = json.load(open(os.path.join(data_dir, 'standings_forecast.json'), encoding='utf-8'))
+    except Exception:
+        return ''
+    fc = fc[fc['player'] != 'Ualmindeligt inaktiv']
+    if fc.empty or not meta.get('remaining'):
+        return ''
+    def pct(v):
+        return '<1%' if 0 < v < 0.005 else f'{v * 100:.0f}%'
+    top = fc.sort_values('p_win', ascending=False).head(3)
+    chips = ''.join(
+        f'<span class="fs-fcc{" me" if r["player"] == focus_player else ""}">'
+        f'{esc(r["player"].split()[0])} <b>{pct(r["p_win"])}</b></span>' for _, r in top.iterrows())
+    me = fc[fc['player'] == focus_player]
+    mine = ''
+    if not me.empty:
+        m = me.iloc[0]
+        mine = (f'<div class="fs-fcme">Du: vinder {pct(m["p_win"])} · top 3 {pct(m["p_top3"])} · '
+                f'forventet {m["exp_pts"]:.0f} point</div>')
+    return (f'<div class="fs-fc"><div class="fs-fch">Prognose · vinder af afd. {meta["afd"]}'
+            f'<span>{meta["remaining"]} runder tilbage</span></div>'
+            f'<div class="fs-fcl">{chips}</div>{mine}</div>')
+
+
 def build_forside_pieces(data_dir, focus_player=FOCUS_PLAYER):
     """Returnerer (style_html, nav_button_html, page_inner_html)."""
     MATCHES_CSV     = os.path.join(data_dir, 'weekly_matches.csv')
@@ -423,6 +450,7 @@ def build_forside_pieces(data_dir, focus_player=FOCUS_PLAYER):
                   f'<span class="fs-spts">{x["h2h"]}</span><span class="fs-scor">{x["cor"]}</span></div>')
     st_html = '\n'.join(st)
     foot = (esc(gap_txt) + ' · ' if gap_txt else '') + '<b>Se fuld stilling</b> under fanen Stilling'
+    fc_html = _forecast_strip(data_dir, focus_player)
 
     next_html = f'''<section class="fs-card fs-next">
   <div class="fs-chead"><span class="fs-ctitle"><span class="fs-bar"></span>Næste runde · {next_round}</span><span class="fs-cmeta">afd. {nr_afd}, {nr_rel}. runde</span></div>
@@ -437,6 +465,7 @@ def build_forside_pieces(data_dir, focus_player=FOCUS_PLAYER):
     <div class="fs-srow head"><span class="fs-pos">#</span><span>Spiller</span><span class="fs-spts">H2H</span><span class="fs-scor">Rgt</span></div>
     {st_html}
   </div>
+  {fc_html}
   <div class="fs-foot">{foot}</div>
 </section>'''
 
@@ -538,6 +567,14 @@ def build_forside_pieces(data_dir, focus_player=FOCUS_PLAYER):
 #page-forside .fs-snm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #page-forside .fs-spts{font-weight:800;font-size:13px;text-align:right;min-width:22px;font-variant-numeric:tabular-nums}
 #page-forside .fs-scor{font-size:11px;color:var(--mut);text-align:right;min-width:22px;font-variant-numeric:tabular-nums}
+#page-forside .fs-fc{padding:8px 13px 9px;border-top:1px solid var(--bdr)}
+#page-forside .fs-fch{display:flex;justify-content:space-between;color:var(--mut);font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+#page-forside .fs-fch span{font-weight:600;letter-spacing:0;text-transform:none}
+#page-forside .fs-fcl{display:flex;flex-wrap:wrap;gap:6px}
+#page-forside .fs-fcc{font-size:11.5px;border:1px solid var(--bdr);border-radius:12px;padding:2px 9px}
+#page-forside .fs-fcc b{color:var(--gld)}
+#page-forside .fs-fcc.me{border-color:rgba(34,197,94,.5)}
+#page-forside .fs-fcme{font-size:11px;color:var(--mut);margin-top:6px}
 #page-forside .fs-foot{padding:8px 13px;border-top:1px solid var(--bdr);font-size:10.5px;color:var(--mut);text-align:center}
 #page-forside .fs-foot b{color:var(--txt)}
 #page-forside .fs-legend{display:flex;flex-wrap:wrap;gap:10px 16px;color:var(--mut);font-size:11.5px;margin-top:14px;padding:0 2px}
