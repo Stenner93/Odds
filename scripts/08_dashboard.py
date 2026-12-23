@@ -353,6 +353,19 @@ try:
             print('✓ H2H-program indsat i Stilling-fanen')
     except Exception as _e:
         print(f'  ⚠ H2H-program fejlede: {_e}')
+    # Prognose for afdelingen (11_forecast.py) — øverst efter stillingen
+    try:
+        _spec = _ilu.spec_from_file_location('forecast', os.path.join(os.path.dirname(_sp_path), '11_forecast.py'))
+        _fc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_fc)
+        _fc.run(DATA_DIR, verbose=False)
+        _fc_style, _fc_card = _fc.build_forecast_card(DATA_DIR, focus_player=_sp.FOCUS_PLAYER)
+        _anchor = '<div class="card" id="my-h2h-card" style="display:none"></div>'
+        if _fc_card and _anchor in _html:
+            _html = _html.replace('</head>', _fc_style + '\n</head>', 1)
+            _html = _html.replace(_anchor, _anchor + '\n      ' + _fc_card, 1)
+            print('✓ Afdelingsprognose indsat i Stilling-fanen')
+    except Exception as _e:
+        print(f'  ⚠ Afdelingsprognose fejlede: {_e}')
     _html = _html.replace('<div class="page active" id="page-stilling">',
                           '<div class="page" id="page-stilling">', 1)
     _html = _html.replace(
