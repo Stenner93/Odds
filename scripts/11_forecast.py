@@ -105,8 +105,7 @@ def compute(data_dir=DATA_DIR, season=CURRENT_SEASON, n=N_SIM):
     res['pts_now'] = res['player'].map(lambda p: pts0.get(p, 0.0))
     res['skill'] = res['player'].map(lambda p: model['skill'].get(p, 0.0))
     meta = dict(season=season, afd=afd, lo=lo, hi=hi, done=len(done),
-                live=live_rounds, remaining=len(future) + len(live_rounds),
-                generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M'))
+                live=live_rounds, remaining=len(future) + len(live_rounds))
     return res, meta
 
 
