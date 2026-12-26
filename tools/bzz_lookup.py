@@ -17,6 +17,11 @@ for spec in os.environ.get('BZZ_MATCHES', '').split(';'):
             print(f"   kandidat: {ev.get('home_team')} - {ev.get('away_team')} | {ev.get('league', {}) if not isinstance(ev.get('league'), dict) else ev['league'].get('name')} | {ev.get('status')} | id {ev.get('id')}")
     ev, sw = bz.find(h, a, d)
     print(f"   valgt: {ev and (ev.get('home_team'), ev.get('away_team'), ev.get('event_date'))} byttet={sw}")
+    if ev and os.environ.get('BZZ_SCORE'):
+        d_ = bz._get(f"/events/{ev['id']}/") or ev
+        print(f"   RESULTAT {h} - {a}: status={d_.get('status')} 90min={d_.get('home_score')}-{d_.get('away_score')} "
+              f"forl={d_.get('extra_time_score')} straffe={d_.get('penalty_shootout')}")
+        continue
     if ev:
         print('   odds:', bz._get(f"/events/{ev['id']}/odds/"))
         j = bz._get(f"/events/{ev['id']}/prediction/") or {}

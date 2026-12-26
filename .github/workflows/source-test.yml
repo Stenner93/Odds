@@ -8,6 +8,9 @@ on:
       bzz_kampe:
         description: 'Bzzoiro-opslag: "Hjemme|Ude|YYYY-MM-DD;..." (tom = spring over)'
         default: ''
+      bzz_score:
+        description: 'Vis kun slutresultat/forlængelse for bzz_kampe (1 = ja)'
+        default: ''
 
 permissions:
   contents: read
@@ -28,6 +31,7 @@ jobs:
         env:
           BZZOIRO_TOKEN: ${{ secrets.BZZOIRO_TOKEN }}
           BZZ_MATCHES: ${{ github.event.inputs.bzz_kampe }}
+          BZZ_SCORE: ${{ github.event.inputs.bzz_score }}
       - name: Rækkevidde (ClubElo, N20)
         run: python tools/reach_test.py
       - name: Test kilder
