@@ -294,7 +294,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 1,30,3,IRL-HOL,,,INT,,Irland,Holland,,,,,2
 1,30,4,OLD-MEP,,,TYS,,Oldenburg,Meppen,,,,,1
 1,30,5,OVI-GIJ,,,SPA,,Real Oviedo,Sporting Gijon,,,,,X
-1,30,6,PVA-CRW,,,ENG,,Port Vale,Crewe Alexandra,,,,,1
+1,30,6,PVA-CRW,,,ENG,,Port Vale,Crewe Alexandra,,,,,X
 1,30,7,SER-UNG,,,INT,,Servette,Ungarn,,,,,2
 1,30,8,SJE-VB,,,DAN,,Sønderjyske,Vejle,,,,,2
 1,30,9,STV-CAU,,,ENG,,Stevenage,Carlisle United,,,,,X
@@ -864,7 +864,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 2,29,3,FCM-FER,,,CL,,FC Midtjylland,Ferencvaros,,,,,1
 2,29,4,PSV-FEY,,,HOL,,PSV,Feyenoord,,,,,1
 2,29,5,S04-BRW,,,TYS,,Schalke 04,Braunschweig,,,,,1
-2,29,6,SIF-GNT,,,ECL,,Silkeborg,Gent,,,,,2
+2,29,6,SIF-GNT,,,ECL,,Silkeborg,Gent,,,,,X
 2,29,7,SIF-VFF,,,SL,,Silkeborg,Viborg,,,,,1
 2,29,8,SLA-USG,,,CL,,Slavia Prag,Union St Gilloise,,,,,1
 2,29,9,SPO-FCP,,,POR,,Sporting Lissabon,Porto,,,,,X
@@ -1158,7 +1158,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,7,7,SKI-AAF,,,DAN,,Skive,Aarhus Fremad,,,,,1
 3,7,8,SPA-HOL,,,INT,,Spanien,Holland,,,,,X
 3,7,9,SRB-ØST,,,INT,,Serbien,Østrig,,,,,1
-3,7,10,TYS-ITA,,,INT,,Tyskland,Italien,,,,,1
+3,7,10,TYS-ITA,,,INT,,Tyskland,Italien,,,,,X
 3,8,1,ASM-NIC,,,FRA,,Monaco,NIce,,,,,1
 3,8,2,ATM-BAR,,,SPA,,Atletico Madrid,Barcelona,,,,,2
 3,8,3,BES-GAL,,,TYR,,Besiktas,Galatasaray,,,,,1
@@ -1212,7 +1212,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,13,1,AVI-FUL,,,PL,,Aston Villa,Fulham,,,,,1
 3,13,2,BIF-FCK,,,SO,,Brøndby,FCK,,,,,2
 3,13,3,BOD-TOT,,,EL,,Bodø/Glimt,Tottenham,,,,,2
-3,13,4,FIO-BET,,,ECL,,Fiorentina,Betis,,,,,X
+3,13,4,FIO-BET,,,ECL,,Fiorentina,Betis,,,,,1
 3,13,5,GIR-MAL,,,SPA,,Girona,Mallorca,,,,,1
 3,13,6,INT-BAR,,,CL,,Inter,Barcelona,,,,,X
 3,13,7,LEC-NAP,,,ITA,,Lecce,Napoli,,,,,2
@@ -1276,7 +1276,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,19,5,MAM-BVB,,,CWC,,Mamelodi Sundowns,Dortmund,,,,,2
 3,19,6,MAM-FLU,,,CWC,,Mamelodi Sundowns,Fluminense,,,,,X
 3,19,7,OVI-MIR,,,SPA,,Real Oviedo,Mirandes,,,,,1
-3,19,8,SAL-SMP,,,ITA,,Salernitana,Sampdoria,,,,,1
+3,19,8,SAL-SMP,,,ITA,,Salernitana,Sampdoria,,,,,
 3,19,9,SEA-PSG,,,CWC,,Seattle Sounders,PSG,,,,,2
 3,19,10,SLB-BAY,,,CWC,,Benfica,Bayern München,,,,,1
 3,20,1,AFT-BRE,,,ISL,,Afturelding,Breidablik,,,,,X
@@ -1437,7 +1437,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,35,6,NAP-INT,,,ITA,,Napoli,Inter,,,,,1
 3,35,7,OB-BIF,,,SL,,OB,Brøndby,,,,,2
 3,35,8,RMA-BAR,,,SPA,,Real Madrid,Barcelona,,,,,1
-3,35,9,UNI-BIE,,,TYS,,Union Berlin,Arminia Bielefeld,,,,,1
+3,35,9,UNI-BIE,,,TYS,,Union Berlin,Arminia Bielefeld,,,,,X
 3,35,10,VAL-VIL,,,SPA,,Valencia,Villarreal,,,,,2
 3,36,1,BES-FEN,,,TYR,,Besiktas,Fenerbahce,,,,,2
 3,36,2,FCM-AGF,,,SL,,FC Midtjylland,AGF,,,,,X
@@ -1449,7 +1449,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,36,8,RSO-BIL,,,SPA,,Sociedad,Athletic Bilbao,,,,,1
 3,36,9,TOT-CHE,,,PL,,Tottenham,Chelsea,,,,,2
 3,36,10,TOT-FCK,,,CL,,Tottenham,FCK,,,,,1
-3,37,1,BIF-FCN,,,SL,,Brøndby,FC Nordsjælland,,,,,2
+3,37,1,BIF-FCN,,,SL,,Brøndby,FC Nordsjælland,,,,,1
 3,37,2,EFB-MDD,,,DAN,,Esbjerg,Middelfart,,,,,1
 3,37,3,FRK-UKR,,,INT,,Frankrig,Ukraine,,,,,1
 3,37,4,GLA-KÖL,,,TYS,,Gladbach,Köln,,,,,1
@@ -1475,7 +1475,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,39,4,JAM-CUR,,,INT,,Jamaica,Curacao,,,,,X
 3,39,5,MAI-HOF,,,TYS,,Mainz,Hoffenheim,,,,,X
 3,39,6,SIF-AGF,,,SL,,Silkeborg,AGF,,,,,2
-3,39,7,SKO-DAN,,,INT,,Skotland,Danmark,,,,,2
+3,39,7,SKO-DAN,,,INT,,Skotland,Danmark,,,,,1
 3,39,8,VAL-LVT,,,SPA,,Valencia,Levante,,,,,1
 3,39,9,WAL-NMA,,,INT,,Wales,Nordmakedonien,,,,,1
 3,39,10,ØST-BOS,,,INT,,Østrig,Bosnien,,,,,X
@@ -1508,7 +1508,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,42,7,RMA-MCI,,,CL,,Real Madrid,Manchester City,,,,,2
 3,42,8,TOR-ACM,,,ITA,,Torino,AC Milan,,,,,2
 3,42,9,VFF-FCM,,,SL,,Viborg,FC Midtjylland,,,,,X
-3,42,10,VIL-FCK,,,CL,,Villarreal,FCK,,,,,1
+3,42,10,VIL-FCK,,,CL,,Villarreal,FCK,,,,,2
 3,43,1,AJA-FEY,,,HOL,,Ajax,Feyenoord,,,,,1
 3,43,2,ATM-VAL,,,SPA,,Atletico Madrid,Valencia,,,,,1
 3,43,3,AZ-JAG,,,ECL,,AZ Alkmaar,Jagiellonia,,,,,X
@@ -1552,7 +1552,7 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 3,47,1,BHA-BOU,,,,,Brighton,Bournemouth,,,,,X
 3,47,2,BLG-FIO,,,,,Bologna,Fiorentina,,,,,2
 3,47,3,FCK-NAP,,,,,FCK,Napoli,,,,,X
-3,47,4,JUV-SLB,,,,,Juventus,Benfica,,,,,2
+3,47,4,JUV-SLB,,,,,Juventus,Benfica,,,,,1
 3,47,5,MAU-MCI,,,,,Manchester United,Manchester City,,,,,1
 3,47,6,OM-LIV,,,,,Marseille,Liverpool,,,,,2
 3,47,7,RBL-BAY,,,,,RB Leipzig,Bayern München,,,,,2
