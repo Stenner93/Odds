@@ -1,19 +1,19 @@
-10. runde		LEE-FUL	LEI-DOR	ROM-JUV	CEL-ATM	ARS-MAU	UNB-HOF	CHE-AST	ATH-BET	INT-LAZ	OLY-AEK
-0	Anders Stenner	1	1	1	2	1	2	1	1	1	1
-0	Søren Jakobsen	1	2	1	2	1	2	1	1	1	1
-0	Rasmus Jensen	9	9	1	9	1	1	9	1	9	1
-0	Dennis Sveistrup	1	9	1	2	1	2	1	1	1	9
-0	Jørgen Frederiksen	1	9	9	2	1	9	9	9	1	9
-0	Curt Christensen	1	1	1	2	1	2	1	1	1	9
-0	Tanja Wamsler	1	9	9	2	1	2	9	1	9	1
-0	Kasper Søndergaard	1	9	1	2	1	2	1	9	9	1
-0	Ole Albrechtsen	1	9	9	2	1	2	1	1	1	9
-0	Lars Huus	1	2	1	2	1	1	1	2	9	1
+11. runde		AST-LEE	CLB-CHA	NEW-MAC	MOD-PAL	MAU-NOT	HAL-SCU	TOT-BRI	BEN-SPO	FUL-ARS	ABE-MOT
+0	Curt Christensen	9	1	9	1	1	9	2	1	2	1
+1	Ole Albrechtsen	1	1	9	9	1	1	9	1	2	1
+1	Kasper Søndergaard	9	1	2	9	1	1	9	1	2	1
+0	Rasmus Jensen	9	1	9	9	1	1	2	1	2	2
+2	Søren Jakobsen	1	1	2	1	1	1	1	1	2	1
+3	Jørgen Frederiksen	1	9	2	9	1	9	1	9	2	9
+2	Inga Wamsler	1	1	2	9	1	9	2	1	2	1
+2	Anders Stenner	1	1	2	1	1	1	9	1	2	1
+2	Nicolai Frederiksen	1	1	2	9	1	9	9	9	2	1
 0	Ualmindeligt inaktiv	0	0	0	0	0	0	0	0	0	0
-0	Inga Wamsler	1	2	9	2	1	2	1	1	9	1
-0	Morten Wamsler	1	9	1	2	1	2	9	1	1	1
-0	Benjamin Jakobsen	9	9	9	9	2	9	9	9	1	1
-0	Noah Wamsler	1	2	1	2	1	2	1	1	1	1
-0	Nicolai Frederiksen	9	2	1	2	1	9	1	9	9	1
-0	Kasper Noer	1	2	1	2	1	2	1	1	1	1
-0	Ricky Frederiksen	1	1	1	2	1	9	9	1	2	1
+2	Dennis Sveistrup	1	1	2	9	1	1	1	1	2	1
+2	Morten Wamsler	1	1	2	1	9	1	2	1	2	9
+1	Ricky Frederiksen	1	1	9	1	1	1	9	1	2	9
+2	Noah Wamsler	1	1	2	1	1	1	2	1	2	1
+1	Benjamin Jakobsen	9	9	9	9	2	9	9	9	1	1
+2	Kasper Noer	1	1	2	1	1	1	2	1	2	1
+2	Lars Huus	1	1	2	9	1	1	9	1	2	1
+2	Tanja Wamsler	1	1	2	9	9	9	2	1	2	9
