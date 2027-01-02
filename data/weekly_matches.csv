@@ -1995,6 +1995,16 @@ season,round,match_no,match_code,date,time,league,league_raw,home_team,away_team
 4,45,8,SLB-SPO,2026-12-29,21:45,Liga Portugal,Liga Portugal,Benfica,Sporting Lissabon,,,,,1
 4,45,9,FUL-ARS,2026-12-30,20:30,Premier League,Premier League,Fulham,Arsenal,,,,,2
 4,45,10,ABE-MOT,2026-12-30,20:45,Premiership,Premiership,Aberdeen,Motherwell,,,,,X
+4,46,1,BET-ALA,2027-01-04,21:00,La Liga,La Liga,Betis,Alaves,,,,,
+4,46,2,TRA-FEN,2027-01-05,18:30,Super Cup,Super Cup,Trabzonspor,Fenerbahce,,,,,
+4,46,3,BHA-BOU,2027-01-05,20:30,Premier League,Premier League,Brighton,Bournemouth,,,,,
+4,46,4,PO1-SLB,2027-01-05,21:15,Liga Cup,Liga Cup,FC Porto,Benfica,,,,,
+4,46,5,IPS-COV,2027-01-06,20:30,Premier League,Premier League,Ipswich,Coventry,,,,,
+4,46,6,LAZ-INT,2027-01-06,20:45,Serie A,Serie A,Lazio,Inter,,,,,
+4,46,7,NAP-CAG,2027-01-07,20:45,Serie A,Serie A,Napoli,Cagliari,,,,,
+4,46,8,MAU-NEW,2027-01-07,21:00,Premier League,Premier League,Manchester United,Newcastle,,,,,
+4,46,9,BVB-MAI,2027-01-08,20:30,Bundesliga,Bundesliga,Dortmund,Mainz,,,,,
+4,46,10,ELC-GET,2027-12-08,21:00,La Liga,La Liga,Elche,Getafe,,,,,
 5,1,1,ASM-SLB,,,,,ASM,SLB,,,,,2
 5,1,2,AVI-TOT,,,,,AVI,TOT,,,,,1
 5,1,3,BVB-STU,,,,,BVB,STU,,,,,2
